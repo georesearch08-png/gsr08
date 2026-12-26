@@ -10,3 +10,5 @@ Pengguna bercerita atau mengunggah CV, lalu mendapat jalur karier yang cocok, la
 - `data/companies.json`: contoh perusahaan
 
 Contoh perusahaan bukan daftar lowongan. Cek izin dan lowongan di sumber resmi sebelum melamar.
+
+Lisensi font, pustaka, dan sumber data ada di `pustaka/LISENSI.md`.

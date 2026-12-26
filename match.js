@@ -88,7 +88,7 @@ GP.klausa = function (t) {
 
 /* ---------- 3. Baca profil ---------- */
 GP.kosong = function () { return { jur: '', level: '', gaya: '', minat: {}, kom: {}, wil: {}, skill: {}, bukti: {}, bobot: {}, pindah: false }; };
-GP.FAKTOR = { 0: .2, 1: 1, 2: 2.4 }; /* cuek, biasa, penting */
+GP.FAKTOR = { 0: .2, 1: 1, 2: 2.4 }; /* rendah, sedang, tinggi */
 GP.baca = function (text) {
   var p = GP.kosong(), low = ' ' + String(text || '').toLowerCase() + ' ', cl = GP.klausa(low);
   /* jurusan: utamakan yang disebut setelah kata teknik / jurusan / lulusan */

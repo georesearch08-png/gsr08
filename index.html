@@ -7,9 +7,9 @@
 <meta name="description" content="Ceritakan latar dan minatmu, dapatkan jalur karier kebumian yang cocok beserta langkah dan contoh perusahaannya.">
 <meta property="og:title" content="GeoPath: petakan karier kebumianmu"><meta property="og:description" content="Ceritakan latar dan minatmu, dapatkan jalur karier kebumian yang cocok beserta langkah dan contoh perusahaannya."><meta property="og:type" content="website"><meta property="og:image" content="https://georesearch08-png.github.io/gsr08/pratinjau.png"><meta property="og:url" content="https://georesearch08-png.github.io/gsr08/"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5d47"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(pustaka/instrument-sans-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;font-stretch:75% 100%;src:url(pustaka/instrument-sans-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 /* Warna dari legenda peta geologi: pinus (merek), kuning Kuarter, biru Jura, merah intrusi */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1814);--lapis:light-dark(#eef4ee,#13251e);--garis:light-dark(#d3dfd5,#28403577);--ink:light-dark(#10251d,#e8f2ec);--redup:light-dark(#4c6157,#a3b8ad);
 --pinus:light-dark(#0b5d47,#46cf9f);--atas:light-dark(#fff,#062018);--kuning:#ffcf4d;--merah:light-dark(#c23a1e,#ff8a6b);--langit:light-dark(#d5ebdf,#0f2c23)}
@@ -51,9 +51,9 @@ nav a[aria-current]{color:var(--pinus);font-weight:700}nav a[aria-current] svg{s
 .langit{background:var(--langit);overflow:hidden}.langit .isi{padding-top:clamp(26px,5vw,48px)}.langit p{margin-top:10px;font-size:17px}.langit svg{display:block;width:100%;height:clamp(256px,24vw,460px);margin-top:4px}
 .bukit{fill:light-dark(#93c4a9,#2a5645)}.bor{stroke:light-dark(#10251d,#f1f6ee)}.roda{fill:light-dark(#10251d,#f1f6ee)}.langit text{font:650 18px "Instrument Sans",sans-serif;fill:#10251d;paint-order:stroke;stroke-width:6px;stroke-linejoin:round}
 #form{display:grid;gap:14px;max-width:760px;margin:auto}
-.larang{background:var(--kuning);color:#2a2000;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.larang svg{width:30px;height:30px;grid-row:span 2}.larang b{font-size:18px;line-height:1.2}.larang p{font-size:15px;line-height:1.45}
+.bahaya{background:#a91f14;color:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start}.bahaya .segi{width:32px;height:30px;flex:none}.bahaya b,.bahaya h2,.bahaya h3{color:#ffcf4d}.bahaya b{font-size:18px;line-height:1.25}.bahaya p{font-size:15px;line-height:1.5;color:#fff;margin:0}.bahaya a,.bahaya .btn.teks{color:#ffcf4d;text-decoration-color:currentColor}.bahaya.tipis{padding:11px 14px}.bahaya.tipis .segi{width:23px;height:21px}.bahaya.lebar{padding:22px 20px;gap:18px 14px;align-items:center}.bahaya.lebar .janji{grid-column:1/-1}.bahaya :focus-visible{outline-color:#ffcf4d}
 #teks{min-height:150px;resize:vertical;font-size:17px}#form label b{display:block;margin-bottom:6px;font-size:18px}.unggah{display:inline-flex;align-items:center;border:1.5px dashed var(--pinus);border-radius:10px;padding:8px 16px;color:var(--pinus);font-weight:600}.unggah:focus-within{outline:3px solid var(--kuning)}
-#cv{position:absolute;opacity:0;width:1px;height:1px}#lapor{border-radius:10px;padding:10px 14px;background:var(--lapis);font-size:15px}#lapor.awas{box-shadow:inset 0 0 0 2px var(--merah)}#form.jatuh{outline:3px dashed var(--pinus);outline-offset:8px;border-radius:12px}
+#cv{position:absolute;opacity:0;width:1px;height:1px}#lapor{border-radius:10px;padding:10px 14px;background:var(--lapis);font-size:15px}#lapor.awas{background:#a91f14;color:#fff;font-weight:600}#lapor.awas::before{content:"⚠︎ ";color:#ffcf4d;font-size:1.2em}#form.jatuh{outline:3px dashed var(--pinus);outline-offset:8px;border-radius:12px}
 .besar{font-size:18px;padding:14px 22px}
 </style>
   <div class="langit">
@@ -85,12 +85,11 @@ nav a[aria-current]{color:var(--pinus);font-weight:700}nav a[aria-current] svg{s
   </div>
   <div class="isi blok">
     <form id="form">
-      <div class="larang" role="note"><svg viewBox="0 0 30 30" fill="none" stroke="#2a2000" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M15 3 26 7v8c0 6-5 10-11 12C9 25 4 21 4 15V7z"/><path d="m10 10 10 10M20 10 10 20" stroke-linecap="round"/></svg>
-        <b>Jangan cantumkan data pribadi apa pun</b><p>Tanpa nama, NIK, alamat, nomor HP, email, tanggal lahir, foto, atau data keluarga. Cukup jurusan, minat, keterampilan, dan pengalaman.</p></div>
+      <div class="bahaya" role="note"><svg class="segi" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2.500 30 27H2z" fill="#ffcf4d" stroke="#ffcf4d" stroke-width="3" stroke-linejoin="round"/><path d="M16 10.500v8" stroke="#2a1500" stroke-width="3.200" stroke-linecap="round"/><circle cx="16" cy="23.300" r="1.900" fill="#2a1500"/></svg><div><b>Peringatan: jangan cantumkan data pribadi apa pun</b><p style="margin-top:4px">Tanpa nama, NIK, alamat, nomor HP, email, tanggal lahir, foto, atau data keluarga. Cukup jurusan, minat, keterampilan, dan pengalaman.</p></div></div>
       <label for="teks"><b>Cerita aja, bebas</b><textarea id="teks" maxlength="20000" placeholder="Latar, yang kamu suka, yang kamu hindari, yang bikin ragu. Bahasa sehari-hari juga boleh."></textarea></label>
-      <div class="baris"><label class="unggah" for="cv">Unggah CV<input id="cv" type="file" accept=".pdf,.docx,.txt,.md"></label><small>PDF, DOCX, atau TXT. File dibaca di perangkatmu.</small></div>
+      <div class="baris"><label class="unggah" for="cv">Unggah CV<input id="cv" type="file" accept=".pdf,.docx,.txt,.md"></label><small>PDF, DOCX, atau TXT</small></div>
       <div id="lapor" role="status" hidden></div>
-      <div style="display:grid;gap:6px"><button class="btn besar" id="cari">Petakan karier saya</button><small id="ketcari">Dihitung di perangkatmu, tidak dikirim ke mana pun.</small></div>
+      <div style="display:grid;gap:6px"><button class="btn besar" id="cari">Petakan karier saya</button><div class="bahaya tipis" role="note"><svg class="segi" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2.500 30 27H2z" fill="#ffcf4d" stroke="#ffcf4d" stroke-width="3" stroke-linejoin="round"/><path d="M16 10.500v8" stroke="#2a1500" stroke-width="3.200" stroke-linecap="round"/><circle cx="16" cy="23.300" r="1.900" fill="#2a1500"/></svg><p id="ketcari">Cerita dan CV dibaca di perangkatmu, tidak dikirim ke mana pun. Hapus dulu nama, kontak, dan alamat dari CV.</p></div></div>
       <div><small>Belum tahu mau nulis apa? Mulai dari contoh lalu ubah.</small><div class="baris" id="contoh" style="margin-top:6px"></div></div>
       <button type="button" class="btn teks" data-act="manual" style="justify-self:start">Nggak punya CV? Pilih minat manual</button>
     </form>
@@ -100,10 +99,11 @@ nav a[aria-current]{color:var(--pinus);font-weight:700}nav a[aria-current] svg{s
 .janji{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.janji h3{margin-bottom:6px}
 .pt{border-top:1px solid var(--garis);padding:14px 0;display:grid;gap:4px}.pt h3{font-size:18px}.tag{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--redup)}.tag b{color:var(--ink);font-weight:600}.tag b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--w);margin-right:6px}
 </style>
-  <div class="isi blok"><h2>Yang terjadi pada datamu</h2><div class="janji">
+  <div class="isi blok"><div class="bahaya lebar" role="note"><svg class="segi" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2.500 30 27H2z" fill="#ffcf4d" stroke="#ffcf4d" stroke-width="3" stroke-linejoin="round"/><path d="M16 10.500v8" stroke="#2a1500" stroke-width="3.200" stroke-linecap="round"/><circle cx="16" cy="23.300" r="1.900" fill="#2a1500"/></svg><h2>Yang terjadi pada datamu</h2><div class="janji">
     <div><h3>Dibaca di browsermu</h3><p>File dan teks CV tidak dikirim atau disimpan di server mana pun. Semua hitungan dan berkas unduhan dibuat di perangkatmu.</p></div>
     <div><h3>Disensor sebelum dipakai</h3><p>Email, nomor HP, NIK, alamat, tanggal lahir, dan nama yang terdeteksi langsung dibuang. Sensor bisa kelewatan, jadi tetap hapus sendiri dulu.</p></div>
     <div><h3>Yang tersimpan cuma hasilnya</h3><p>Label profil dan hasil terakhirmu, di browser ini saja. <button class="btn teks" data-act="hapus" style="padding:0;min-height:0">Hapus semua</button></p></div>
+    <div><h3>Catatan kunjungan</h3><p>GitHub, tempat situs ini disimpan, mencatat alamat IP pengunjung untuk keamanan. Kami tidak memasang pelacak atau iklan.</p></div></div>
   </div></div>
 </section>
 
@@ -127,7 +127,8 @@ nav a[aria-current]{color:var(--pinus);font-weight:700}nav a[aria-current] svg{s
 footer{background:#0b3b2e;color:#dcebe3}footer .isi{padding-block:32px;display:grid;gap:12px;font-size:15px}footer a{color:#ffcf4d}#toast{position:fixed;z-index:9;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;max-width:90vw}
 </style>
 <footer><div class="isi"><img class="logo" src="logo-bapeta.png" width="774" height="242" alt="BAPETA Course and Training" style="width:170px;height:auto;padding:8px 12px"><b>GeoPath by BAPETA GRUP</b>
-  <p>Skor menunjukkan kemiripan profil, bukan peluang diterima. Perusahaan di hasil hanya contoh untuk diriset, bukan bukti sedang membuka lowongan. Label “grup besar” mencakup Tbk, BUMN, perusahaan global, dan anak usahanya sejauh yang kami tahu. Cek izin terbaru di <a href="https://minerbaone.esdm.go.id" target="_blank" rel="noopener">MinerbaOne</a> sebelum melamar.</p></div></footer>
+  <div class="bahaya" role="note"><svg class="segi" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 2.500 30 27H2z" fill="#ffcf4d" stroke="#ffcf4d" stroke-width="3" stroke-linejoin="round"/><path d="M16 10.500v8" stroke="#2a1500" stroke-width="3.200" stroke-linecap="round"/><circle cx="16" cy="23.300" r="1.900" fill="#2a1500"/></svg><div><b>Batasan data</b><p style="margin-top:4px">Skor menunjukkan kemiripan profil, bukan peluang diterima. Perusahaan di hasil hanya contoh untuk diriset, bukan bukti sedang membuka lowongan. Label “grup besar” mencakup Tbk, BUMN, perusahaan global, dan anak usahanya sejauh yang kami tahu. Cek izin terbaru di <a href="https://minerbaone.esdm.go.id/publik/badan-usaha/" target="_blank" rel="noopener">MinerbaOne</a> sebelum melamar.</p></div></div>
+  <p>Nama perusahaan, perangkat lunak, dan merek milik pemiliknya masing-masing. Disebut hanya sebagai rujukan, tanpa afiliasi atau dukungan dari mereka. Font dan pustaka: <a href="https://github.com/georesearch08-png/gsr08/blob/main/pustaka/LISENSI.md" target="_blank" rel="noopener">lisensi</a>.</p></div></footer>
 <style>
 #dunduh{border:0;border-radius:16px;padding:22px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink)}#dunduh::backdrop{background:#04120dbb}#dunduh>*+*{margin-top:14px}.lihat{background:var(--lapis);border-radius:10px;height:min(46dvh,420px);overflow:auto;padding:12px}.lihat img{display:block;width:100%;background:#fff;box-shadow:0 1px 6px #0003}.tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 </style>
