@@ -12,4 +12,4 @@ Mammoth memuat pustaka lain di dalamnya: JSZip (dipakai di bawah lisensi MIT), U
 
 ## Sumber nama perusahaan
 
-Nama, komoditas, dan lokasi pemegang izin diambil dari dokumen publik pemerintah: PPID Jambi, PPID Riau, Satu Data Maluku Utara, dan MinerbaOne (Kementerian ESDM). Profil lain ditulis sendiri dari situs resmi atau halaman yang ditautkan di tiap kartu.
+Nama, komoditas, lokasi, tahap, dan masa berlaku pemegang izin berasal dari data WIUP Geoportal Kementerian ESDM, Juli 2026 (https://geoportal.esdm.go.id), lalu diringkas. Izin yang sedang disanksi atau berakhir sebelum 2028 tidak diikutkan. Status terbaru dicek di MinerbaOne (https://minerbaone.esdm.go.id/publik/badan-usaha/). Profil lain ditulis sendiri dari situs resmi atau halaman yang ditautkan di tiap kartu.
