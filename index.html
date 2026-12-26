@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoPath: petakan karier kebumianmu</title>
+<meta name="description" content="Ceritakan latar dan minatmu, dapatkan jalur karier kebumian yang cocok beserta langkah dan contoh perusahaannya.">
+<meta property="og:title" content="GeoPath: petakan karier kebumianmu"><meta property="og:description" content="Ceritakan latar dan minatmu, dapatkan jalur karier kebumian yang cocok beserta langkah dan contoh perusahaannya."><meta property="og:type" content="website"><meta property="og:image" content="https://georesearch08-png.github.io/gsr08/pratinjau.png"><meta property="og:url" content="https://georesearch08-png.github.io/gsr08/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5d47"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* Warna dari legenda peta geologi: pinus (merek), kuning Kuarter, biru Jura, merah intrusi */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1814);--lapis:light-dark(#eef4ee,#13251e);--garis:light-dark(#d3dfd5,#28403577);--ink:light-dark(#10251d,#e8f2ec);--redup:light-dark(#4c6157,#a3b8ad);
+--pinus:light-dark(#0b5d47,#46cf9f);--atas:light-dark(#fff,#062018);--kuning:#ffcf4d;--merah:light-dark(#c23a1e,#ff8a6b);--langit:light-dark(#d5ebdf,#0f2c23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-stretch:82%;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,8.4vw,54px);font-weight:650;letter-spacing:-.015em}h2{font-size:clamp(26px,5.6vw,36px);font-weight:650}h3{font-size:19px;font-weight:650;line-height:1.2}
+p{margin:0;max-width:68ch}a{color:var(--pinus);text-underline-offset:3px}small,.kecil{font-size:14px;color:var(--redup)}
+button,select,input,textarea{font:inherit;color:inherit}button,select,summary,.unggah{min-height:44px;cursor:pointer}:focus-visible{outline:3px solid var(--kuning);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.isi{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}.view{display:none}.view.on{display:block}.blok{padding-block:clamp(28px,5vw,52px)}.blok>*+*,.tumpuk>*+*{margin-top:16px}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:600;background:var(--pinus);color:var(--atas)}.btn.alt{background:none;box-shadow:inset 0 0 0 1.5px var(--pinus);color:var(--pinus)}.btn:disabled{opacity:.5;cursor:default}.btn.teks{background:none;color:var(--pinus);padding-inline:6px;text-decoration:underline}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input[type=search],textarea{background:var(--bg);border:1.5px solid var(--garis);border-radius:10px;padding:10px 12px;width:100%}[hidden]{display:none!important}
+.chip{min-height:44px;border:1.5px solid var(--garis);background:var(--bg);border-radius:10px;padding:8px 13px;font-size:15px}.chip[data-v="1"]{background:var(--pinus);border-color:var(--pinus);color:var(--atas);font-weight:600}.chip[data-v="-1"]{border-color:var(--merah);color:var(--merah);text-decoration:line-through;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--garis)}header .isi{display:flex;align-items:center;gap:12px;height:60px}
+.merek{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:21px;font-stretch:88%;line-height:1}.merek span span{display:block;font-size:13px;font-weight:500;color:var(--redup);margin-top:3px;font-stretch:100%}
+nav{position:fixed;z-index:6;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--garis);display:grid;grid-template-columns:repeat(2,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:13px;color:var(--redup);text-decoration:none;font-weight:500}nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:var(--pinus);font-weight:700}nav a[aria-current] svg{stroke-width:2.4}
+@media(min-width:820px){body{padding-bottom:0}nav{position:static;border:0;display:flex;gap:4px;margin-left:auto;background:none}nav a{padding:10px 14px;font-size:16px;border-radius:10px}nav a svg{display:none}nav a[aria-current]{background:var(--lapis)}html{scroll-padding-top:76px}}
+</style>
+<header><div class="isi">
+  <a class="merek" href="#mulai"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#0b5d47"/><path d="M5 27 14 13l5 7 4-5 10 12z" fill="#fff"/><path d="M5 27h28v3H5z" fill="#ffcf4d"/><path d="M5 31.500h28" stroke="#ff8a6b" stroke-width="2"/></svg><span>GeoPath<span>by BAPETA GRUP</span></span></a>
+  <nav aria-label="Navigasi utama">
+    <a href="#mulai"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Mulai</a>
+    <a href="#karier"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7h10M7 12h10M7 17h10"/></svg>Karier</a>
+  </nav>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="pasir" width="16" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.300" fill="#10251d55"/><circle cx="11" cy="9" r="1.300" fill="#10251d55"/></pattern><pattern id="lempung" width="30" height="12" patternUnits="userSpaceOnUse"><path d="M2 3h13M17 9h12" stroke="#10251d50" stroke-width="1.500"/></pattern><pattern id="gamping" width="36" height="22" patternUnits="userSpaceOnUse"><path d="M0 1h36M0 12h36M9 1v11M27 12v11" stroke="#10251d3d" stroke-width="1.500" fill="none"/></pattern><pattern id="granit" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M6 2v8M2 6h8M17 13v8M13 17h8" stroke="#10251d59" stroke-width="1.500"/></pattern></defs></svg>
+<main>
+<section class="view on" id="v-mulai">
+<style>
+.langit{background:var(--langit);overflow:hidden}.langit .isi{padding-top:clamp(26px,5vw,48px)}.langit p{margin-top:10px;font-size:17px}.langit svg{display:block;width:100%;height:clamp(180px,24vw,240px);margin-top:4px}
+.langit text{font:600 18px "Instrument Sans",sans-serif;fill:#10251d}
+#form{display:grid;gap:14px;max-width:760px;margin:auto}
+.larang{background:var(--kuning);color:#2a2000;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.larang svg{width:30px;height:30px;grid-row:span 2}.larang b{font-size:18px;line-height:1.2}.larang p{font-size:15px;line-height:1.45}
+#teks{min-height:150px;resize:vertical;font-size:17px}#form label b{display:block;margin-bottom:6px;font-size:18px}.unggah{display:inline-flex;align-items:center;border:1.5px dashed var(--pinus);border-radius:10px;padding:8px 16px;color:var(--pinus);font-weight:600}.unggah:focus-within{outline:3px solid var(--kuning)}
+#cv{position:absolute;opacity:0;width:1px;height:1px}#lapor{border-radius:10px;padding:10px 14px;background:var(--lapis);font-size:15px}#lapor.awas{box-shadow:inset 0 0 0 2px var(--merah)}#form.jatuh{outline:3px dashed var(--pinus);outline-offset:8px;border-radius:12px}
+.besar{font-size:18px;padding:14px 22px}
+</style>
+  <div class="langit">
+    <div class="isi"><h1>Petakan karier kebumianmu</h1><p>Ceritakan dirimu atau unggah CV. Hasilnya disusun dari ceritamu, dan bisa kamu bantah sampai pas.</p></div>
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Penampang geologi: lubang bor menembus lapisan minat, keterampilan, dan posisi sampai ke perusahaan target">
+      <path d="M0 52Q180 0 360 40T700 34t330 6 410-18V240H0z" fill="#8fc3a6"/>
+      <path id="l1" d="M0 74Q240 38 480 66T960 58t480 10V240H0z" fill="#ffd970"/><path d="M0 74Q240 38 480 66T960 58t480 10V240H0z" fill="url(#pasir)"/>
+      <path d="M0 74Q240 38 480 66T960 58t480 10v8Q1200 76 960 66T480 74 0 82z" fill="#0b5d47"/>
+      <path d="M0 116Q240 80 480 108T960 100t480 14V240H0z" fill="#c9d99a"/><path d="M0 116Q240 80 480 108T960 100t480 14V240H0z" fill="url(#lempung)"/>
+      <path d="M0 156Q240 120 480 148T960 140t480 16V240H0z" fill="#7cc3dd"/><path d="M0 156Q240 120 480 148T960 140t480 16V240H0z" fill="url(#gamping)"/>
+      <path d="M0 200Q240 162 480 188T960 180t480 18V240H0z" fill="#f0a07c"/><path d="M0 200Q240 162 480 188T960 180t480 18V240H0z" fill="url(#granit)"/>
+      <path d="M838 192q28-20 62-6 24 10 8 22-30 14-60 6-26-6-10-22z" fill="#c23a1e"/>
+      <path d="M868 60V196" stroke="#10251d" stroke-width="5"/><path d="M868 72V194" stroke="#fff" stroke-width="2" stroke-dasharray="7 6"/>
+      <path d="M868 4 850 60M868 4l18 56M856 42h24M861 26h14M840 60h58" stroke="#10251d" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="890" y="44" width="22" height="16" rx="2" fill="#c23a1e"/>
+      <text x="520" y="97">Minat</text><text x="520" y="138">Keterampilan</text><text x="520" y="179">Posisi</text><text x="520" y="219">Perusahaan target</text>
+    </svg>
+  </div>
+  <div class="isi blok">
+    <form id="form">
+      <div class="larang" role="note"><svg viewBox="0 0 30 30" fill="none" stroke="#2a2000" stroke-width="2.400" stroke-linejoin="round" aria-hidden="true"><path d="M15 3 26 7v8c0 6-5 10-11 12C9 25 4 21 4 15V7z"/><path d="m10 10 10 10M20 10 10 20" stroke-linecap="round"/></svg>
+        <b>Jangan cantumkan data pribadi apa pun</b><p>Tanpa nama, NIK, alamat, nomor HP, email, tanggal lahir, foto, atau data keluarga. Cukup jurusan, minat, keterampilan, dan pengalaman.</p></div>
+      <label for="teks"><b>Cerita aja, bebas</b><textarea id="teks" maxlength="20000" placeholder="Latar, yang kamu suka, yang kamu hindari, yang bikin ragu. Bahasa sehari-hari juga boleh."></textarea></label>
+      <div class="baris"><label class="unggah" for="cv">Unggah CV<input id="cv" type="file" accept=".pdf,.docx,.txt,.md"></label><small>PDF, DOCX, atau TXT. File dibaca di perangkatmu.</small></div>
+      <div id="lapor" role="status" hidden></div>
+      <div style="display:grid;gap:6px"><button class="btn besar" id="cari">Petakan karier saya</button><small id="ketcari">Dihitung di perangkatmu, tidak dikirim ke mana pun.</small></div>
+      <div><small>Belum tahu mau nulis apa? Mulai dari contoh lalu ubah.</small><div class="baris" id="contoh" style="margin-top:6px"></div></div>
+      <button type="button" class="btn teks" data-act="manual" style="justify-self:start">Nggak punya CV? Pilih minat manual</button>
+    </form>
+  </div>
+<style>
+.gudang{background:var(--lapis)}
+.janji{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.janji h3{margin-bottom:6px}
+.pt{border-top:1px solid var(--garis);padding:14px 0;display:grid;gap:4px}.pt h3{font-size:18px}.tag{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--redup)}.tag b{color:var(--ink);font-weight:600}.tag b::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--w);margin-right:6px}
+</style>
+  <div class="isi blok"><h2>Yang terjadi pada datamu</h2><div class="janji">
+    <div><h3>Dibaca di browsermu</h3><p>File dan teks CV tidak dikirim atau disimpan di server mana pun. Semua hitungan jalan di perangkatmu.</p></div>
+    <div><h3>Disensor sebelum dipakai</h3><p>Email, nomor HP, NIK, alamat, tanggal lahir, dan nama yang terdeteksi langsung dibuang. Sensor bisa kelewatan, jadi tetap hapus sendiri dulu.</p></div>
+    <div><h3>Yang tersimpan cuma hasilnya</h3><p>Label profil dan hasil terakhirmu, di browser ini saja. <button class="btn teks" data-act="hapus" style="padding:0;min-height:0">Hapus semua</button></p></div>
+  </div></div>
+</section>
+
+<style>
+.ringkas{background:var(--lapis)}.ringkas .isi{padding-block:24px}.ringkas p{font-size:18px;line-height:1.45}
+.sunting{display:grid;gap:18px;margin-top:18px}.sunting .dua{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.sunting small{display:block;margin-bottom:6px}.kisi{display:flex;flex-wrap:wrap;gap:8px}
+.peringkat{display:grid;gap:4px;margin-top:14px}.peringkat button{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border:0;background:none;text-align:left;padding:10px 12px;border-radius:10px}.peringkat button[aria-pressed=true]{background:var(--pinus);color:var(--atas)}.peringkat b{font-weight:600}.peringkat i{grid-column:1/-1;height:8px;border-radius:2px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}.peringkat i::before{content:"";display:block;height:100%;width:var(--v);background:var(--pinus)}.peringkat [aria-pressed=true] i::before{background:var(--kuning)}
+.duo{display:grid;gap:28px}@media(min-width:820px){.duo{grid-template-columns:1fr 1fr}}.ukur{display:grid;gap:10px}.ukur div{display:grid;grid-template-columns:7.500em 1fr 3em;gap:10px;align-items:center}.ukur i{height:14px;border-radius:2px;background:var(--lapis);overflow:hidden}.ukur i::before{content:"";display:block;height:100%;width:var(--v);background:var(--pinus)}.ukur b{text-align:right;font-variant-numeric:tabular-nums}
+.butir{margin:6px 0 0;padding-left:1.200em}.butir li{margin-top:4px}.berat{border-top:3px solid var(--merah);padding-top:12px}
+.log{display:grid;grid-template-columns:auto 58px 1fr;column-gap:14px}.log>*{padding:0}.log time{text-align:right;font-weight:650;font-stretch:82%;font-size:17px;border-top:2px solid var(--ink);padding-top:6px;white-space:nowrap}.log svg{width:58px;height:100%;min-height:96px;display:block;border-inline:2.500px solid var(--ink)}.log div{border-top:2px solid var(--garis);padding:6px 0 20px}.log h3{font-size:19px}
+.rute{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.rute button{text-align:left;border:0;background:var(--lapis);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}.rute h3{color:var(--pinus);text-decoration:underline;text-underline-offset:3px}
+.katalog h3{margin:22px 0 8px}
+.bobot{display:grid;grid-template-columns:7em repeat(3,1fr);gap:4px;align-items:center;margin-bottom:6px}.bobot button{border:1.5px solid var(--garis);background:var(--bg);border-radius:8px;font-size:15px;padding:0 4px}.bobot button[aria-pressed=true]{background:var(--pinus);border-color:var(--pinus);color:var(--atas);font-weight:600}
+.gelembung{display:grid;gap:8px}.gelembung p{padding:11px 15px;border-radius:14px;max-width:min(88%,60ch);width:fit-content;overflow-wrap:anywhere}.aku{justify-self:end;background:var(--pinus);color:var(--atas);border-bottom-right-radius:3px!important}.dia{background:var(--bg);border-bottom-left-radius:3px!important}
+#fobrol{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}#fobrol textarea{resize:vertical}.awas{color:var(--merah);font-size:16px!important;margin-top:10px}.kisi .chip{text-align:left}
+.bor{width:58px;height:150px;margin:18px 0;border-inline:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);background:linear-gradient(#ffd970 0 22%,#c9d99a 0 44%,#7cc3dd 0 68%,#f0a07c 0)}.bor i{display:block;width:6px;margin:auto;background:#10251d;transition:height .6s}details>.ukur{margin-top:12px}
+</style>
+<section class="view" id="v-karier"><div id="karier"></div></section>
+</main>
+<style>
+footer{background:#0b3b2e;color:#dcebe3}footer .isi{padding-block:32px;display:grid;gap:12px;font-size:15px}footer a{color:#ffcf4d}#toast{position:fixed;z-index:9;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;max-width:90vw}
+</style>
+<footer><div class="isi"><b>GeoPath by BAPETA GRUP</b>
+  <p>Skor menunjukkan kemiripan profil, bukan peluang diterima. Perusahaan di hasil hanya contoh untuk diriset, bukan bukti sedang membuka lowongan. Label “grup besar” mencakup Tbk, BUMN, perusahaan global, dan anak usahanya sejauh yang kami tahu. Cek izin terbaru di <a href="https://minerbaone.esdm.go.id" target="_blank" rel="noopener">MinerbaOne</a> sebelum melamar.</p></div></footer>
+<div id="toast" role="status" hidden></div>
+<script src="roles.js"></script><script src="match.js"></script><script src="cerita.js"></script><script src="app.js"></script>
+</body>
+</html>
