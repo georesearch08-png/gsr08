@@ -28,8 +28,9 @@ async function salin(t, ok) { try { await navigator.clipboard.writeText(t); toas
 /* ---------- potongan tampilan ---------- */
 const kom = a => a.map(k => `<b style="--w:${WARNA[k] || '#888'}">${E(k)}</b>`).join('');
 const SUMBER = s => s === 'ja' ? ['PPID Jambi, sekitar 2021', 'https://ppid.jambiprov.go.id/storage/dokumen/ZcZZtaVvpmD3d7WR3HhwNvKXsF59YuLjs8YI6yvf.pdf'] : s === 'ri' ? ['PPID Riau, Juni 2026', 'https://ppid.riau.go.id/download/33/1782202830daftar-iup-provinsi-riau-update-juni-2026.pdf'] : /^m\d/.test(s || '') ? ['Satu Data Maluku Utara 2025', 'https://satudata.malutprov.go.id/dataset/document/' + s.slice(1) + '/print'] : /^t-/.test(s || '') ? ['Teramine, Desember 2026', 'https://www.teramine.id/id/mining/' + s.slice(2) + '-mines-in-indonesia'] : null;
+const cariPT = c => 'https://www.google.com/search?q=' + encodeURIComponent('"' + c.n + '" lowongan OR karir OR linkedin');
 function kartuPT(c, why) {
-  const q = SUMBER(c.s), cari = 'https://www.google.com/search?q=' + encodeURIComponent('"' + c.n + '" lowongan OR karir OR linkedin');
+  const q = SUMBER(c.s), cari = cariPT(c);
   return `<div class="pt"><h3>${E(c.n)}</h3><div class="tag"><span>${E(GP.TIPE[c.t])}${c.b ? ', grup besar' : ', swasta'}</span>${kom(c.k)}<span>${E(c.l || c.r.join(', ') || 'Lokasi belum tercatat')}</span></div><p>${c.d ? E(c.d) : `Pemegang ${E(c.p || 'izin')}${c.e === 'OP' ? ' tahap operasi produksi' : c.e === 'EKS' ? ' tahap eksplorasi' : ''}. Kanal rekrutmennya belum kami temukan, jadi cari kontaknya dulu.`}</p>${why ? `<p class="kecil">${E(why)}</p>` : ''}<div class="baris">${c.u ? `<a href="${E(c.u)}" target="_blank" rel="noopener">${c.c ? 'Buka halaman karier' : 'Buka profil'}</a>` : ''}<a href="${E(cari)}" target="_blank" rel="noopener">Cari lowongannya</a>${q ? `<a href="${E(q[1])}" target="_blank" rel="noopener">Sumber izin: ${E(q[0])}</a>` : ''}</div></div>`;
 }
 /* daftar pendek untuk Claude: yang relevan dulu, mayoritas swasta */
@@ -72,7 +73,7 @@ function gambar() {
   const M = ai && S.ai.v ? vmAI() : null;
   const kepala = `<div class="ringkas"><div class="isi">${M ? `<small>Yang Claude tangkap dari ceritamu</small><p>${E(M.v.baca)}</p>` : S.ada ? `<small>Profil yang terbaca</small><p>${E(GP.ringkas(S.p))}</p>` : '<h2>Pilih minatmu</h2><p>Isi yang kamu tahu saja. Rekomendasi muncul begitu cukup.</p>'}
     ${S.ai && S.ai.salah ? `<p class="awas" role="alert">${E(S.ai.salah)} Ini hasil dari perangkatmu dulu.</p>` : ''}
-    <div class="baris" style="margin-top:12px"><button type="button" class="btn alt" data-act="edit" aria-expanded="${S.edit}">${S.edit ? 'Tutup pengaturan' : 'Atur sendiri'}</button>${!M && sample && S.ada ? '<button type="button" class="btn" data-act="tulisai">Tulis ulang dengan Claude</button>' : ''}${!M && S.ai && S.ai.v ? '<button type="button" class="btn teks" data-act="keai">Kembali ke hasil sebelumnya</button>' : ''}</div>${S.edit ? sunting() : ''}</div></div>`;
+    <div class="baris" style="margin-top:12px"><button type="button" class="btn alt" data-act="edit" aria-expanded="${S.edit}">${S.edit ? 'Tutup pengaturan' : 'Atur sendiri'}</button>${!M && sample && S.ada ? '<button type="button" class="btn" data-act="tulisai">Tulis ulang dengan Claude</button>' : ''}${M || cukup ? '<button type="button" class="btn" data-act="unduh">Unduh hasil</button>' : ''}${!M && S.ai && S.ai.v ? '<button type="button" class="btn teks" data-act="keai">Kembali ke hasil sebelumnya</button>' : ''}</div>${S.edit ? sunting() : ''}</div></div>`;
   if (!M && !cukup && !GP.ROLES.some(r => r.id === S.sel)) {
     const g = {}; GP.ROLES.forEach(r => (g[r.b] = g[r.b] || []).push(r));
     o.innerHTML = kepala + `<div class="isi blok katalog">${S.ada ? '<p>Infonya belum cukup untuk rekomendasi. Tambahkan jurusan dan minimal satu minat, atau jelajahi jalurnya dulu.</p>' : ''}<h2>${GP.ROLES.length} jalur untuk dijelajahi</h2>${Object.keys(g).map(b => `<h3>${E(b)}</h3><div class="kisi">${g[b].map(r => `<button type="button" class="chip" data-act="jalur" data-id="${r.id}">${E(r.n)}</button>`).join('')}</div>`).join('')}</div>`;
@@ -93,7 +94,7 @@ function gambar() {
   const bRute = h.rute.length ? `<div class="isi blok" id="k-rute"><h2>${S.p.pindah ? 'Pintu pindah terdekat' : 'Kalau nanti berubah pikiran'}</h2><div class="rute">${h.rute.map(id => skor.find(z => z.r.id === id)).filter(Boolean).sort((p, q) => q.v - p.v).map(s => { const r = GP.ROLES.find(z => z.id === S.sel), sama = s.r.must.concat(s.r.nice).filter(k => r.must.concat(r.nice).includes(k)), tambah = s.r.must.filter(k => !sama.includes(k) && !GP.punya(s.r, k, S.p.skill)); return `<button type="button" data-act="pilih" data-id="${s.r.id}"><h3>${E(s.r.n)}</h3>${cukup ? `<span class="kecil">Cocok ${s.v}% dengan profilmu</span>` : ''}<span>${tambah.length ? 'Tambah ' + E(tambah.map(k => GP.SKILL[k]).join(', ')) + '.' : 'Keterampilan intinya sudah terpenuhi.'}</span></button>`; }).join('')}</div></div>` : '';
   if (S.hal * 6 >= h.pt.length) S.hal = 0;
   const bPT = h.pt.length ? `<div class="${h.rute.length ? 'gudang' : ''}"><div class="isi blok" id="k-pt"><h2>Contoh perusahaan untuk mulai</h2><p>Posisi awal yang dicari: ${E(h.awal)}. Perusahaan swasta didahulukan. Ini contoh untuk diriset, bukan daftar lowongan.</p><div>${h.pt.slice(S.hal * 6, S.hal * 6 + 6).map(t => { const w = t.why.join(', '); return kartuPT(t.c, w.charAt(0).toUpperCase() + w.slice(1)); }).join('')}</div>${h.pt.length > 6 ? '<button type="button" class="btn alt" data-act="ptlain">Contoh lain</button>' : ''}</div></div>` : '';
-  o.innerHTML = kepala + bRank + bObrol + bDetail + (S.p.pindah && bRute ? bRute + bLog : bLog + bRute) + bPT + `<div class="isi blok"><div class="baris"><button type="button" class="btn" data-act="salin">Salin hasil ini</button><button type="button" class="btn alt" data-act="ulang">Mulai dari awal</button></div></div>`;
+  o.innerHTML = kepala + bRank + bObrol + bDetail + (S.p.pindah && bRute ? bRute + bLog : bLog + bRute) + bPT + `<div class="isi blok"><div class="baris"><button type="button" class="btn" data-act="unduh">Unduh PDF atau gambar</button><button type="button" class="btn alt" data-act="salin">Salin teks</button><button type="button" class="btn alt" data-act="ulang">Mulai dari awal</button></div></div>`;
   if (diObrol) { const t = $('#obrol'); t?.focus({ preventScroll: true }); t?.setSelectionRange(t.value.length, t.value.length); } else if (fk) o.querySelector(fk)?.focus({ preventScroll: true });
 }
 function gambarTunggu(o) {
@@ -194,9 +195,28 @@ function siapkan() {
 function mulai() { if (!siapkan()) return; S.mode = 'cepat'; S.edit = !GP.cukup(S.p); catat(); ke('karier'); }
 function acakContoh() { const a = [...CONTOH].sort(() => Math.random() - .5).slice(0, 3); $('#contoh').innerHTML = a.map(k => `<button type="button" class="chip" data-act="contoh" data-id="${CONTOH.indexOf(k)}">${E(k[0])}</button>`).join('') + '<button type="button" class="btn teks" data-act="acak">Contoh lain</button>'; }
 
+/* ---------- unduh PDF / PNG / JPG ---------- */
+function hasilKini() {
+  if (S.mode === 'ai' && S.ai && S.ai.v) { const M = vmAI(); return { h: M.kini, baca: M.v.baca, urut: M.urut }; }
+  const s = GP.skor(S.p), x = s.find(z => z.r.id === S.sel) || s[0], t = s.slice(0, 5); if (!t.includes(x)) t.push(x);
+  return { h: GP.tulis(x, S.p, s, PT), baca: GP.ringkas(S.p), urut: t.map(z => ({ n: z.r.n, v: z.v })) };
+}
+let berkas = null, urlLihat = '';
+async function bukaUnduh() {
+  const d = $('#dunduh'), g = $('#dgambar'), st = $('#dstatus'), tb = $$('[data-act=berkas]'); berkas = null; g.hidden = true; tb.forEach(b => b.disabled = true); st.textContent = 'Menyiapkan berkas…'; d.showModal();
+  try {
+    const { h, baca, urut } = hasilKini(), web = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname);
+    const k = await GP.buatUnduhan({ n: h.n, v: h.v, d: h.d, baca, urut, kenapa: h.kenapa, punya: h.punya, kejar: h.kejar, berat: h.berat, tahap: h.tahap, sert: h.sert, awal: h.awal, tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), situs: web ? location.host + location.pathname : '',
+      pt: h.pt.slice(S.hal * 6, S.hal * 6 + 6).map(({ c }) => ({ n: c.n, info: GP.TIPE[c.t] + (c.b ? ', grup besar' : ', swasta') + '. ' + c.k.join(', ') + '. ' + (c.l || c.r.join(', ')), tautan: c.u ? (c.c ? 'Buka halaman karier' : 'Buka profil') : 'Cari lowongannya', url: c.u || cariPT(c) })) });
+    berkas = k; URL.revokeObjectURL(urlLihat); g.src = urlLihat = URL.createObjectURL(k.jpg); g.hidden = false; tb.forEach(b => b.disabled = false); st.textContent = 'Pilih format. Di iPhone, lanjut pilih Simpan Gambar atau Simpan ke File.';
+  } catch (e) { st.textContent = 'Berkas gagal dibuat di perangkat ini. Coba tutup beberapa tab, lalu ulangi.'; }
+}
+
 /* ---------- interaksi ---------- */
 const ubah = () => { S.ada = true; S.sel = ''; S.hal = 0; if (S.mode === 'ai') S.mode = 'cepat'; S.bukaSkill = !!$('#dskill')?.open; catat(); gambar(); };
 const AKSI = {
+  unduh: bukaUnduh, tutup() { $('#dunduh').close(); },
+  async berkas(b) { if (!berkas) return; const t = b.dataset.id; try { const m = await GP.simpanBerkas(berkas[t], berkas.nama + '.' + t); if (m) toast(m); } catch (e) { $('#dstatus').textContent = 'Browser ini menolak unduhan. Tekan lama gambar di bawah untuk menyimpannya, atau buka lewat Safari / Chrome.'; } },
   lokal: mulai, tulisai: tulisAI, batal() { putus?.abort(); S.mode = 'cepat'; S.ai = null; S.edit = !GP.cukup(S.p); catat(); gambar(); },
   keai() { S.mode = 'ai'; S.sel = ''; S.edit = false; catat(); gambar(); },
   manual() { S.mode = 'cepat'; S.edit = true; S.sel = ''; ke('karier'); }, edit() { S.edit = !S.edit; gambar(); },
@@ -209,7 +229,7 @@ const AKSI = {
   hapus() { putus?.abort(); try { localStorage.removeItem(KUNCI); } catch (e) {} S = awalS(); $('#teks').value = ''; lapor(''); toast('Semua data di browser ini dihapus'); },
   ulang() { putus?.abort(); S = awalS(); $('#teks').value = ''; lapor(''); catat(); ke('mulai'); },
   salin() {
-    let h, baca; if (S.mode === 'ai' && S.ai && S.ai.v) { const M = vmAI(); h = M.kini; baca = M.v.baca; } else { const s = GP.skor(S.p); h = GP.tulis(s.find(z => z.r.id === S.sel) || s[0], S.p, s, PT); baca = GP.ringkas(S.p); }
+    const { h, baca } = hasilKini();
     salin(`HASIL GEOPATH\n${baca}\n\nJalur: ${h.n}\nPosisi awal: ${h.awal}\n${h.kenapa.map(k => '- ' + k).join('\n')}\n\nPerlu dikejar:\n${h.kejar.map(k => `- ${k.apa}: ${k.cara}`).join('\n') || '-'}\n\nTahapan:\n${h.tahap.map(t => `- ${t[0]}: ${t[1]}. ${t[2]}`).join('\n')}\n\nSisi beratnya: ${h.berat}${h.pt.length ? '\n\nContoh perusahaan:\n' + h.pt.slice(S.hal * 6, S.hal * 6 + 6).map(t => `- ${t.c.n} | ${t.c.k.join(', ')}${t.c.u ? ' | ' + t.c.u : ''}`).join('\n') : ''}\n\nCek lowongan di sumber resmi sebelum melamar.`, 'Hasil disalin');
   }
 };
