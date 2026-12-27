@@ -47,13 +47,26 @@ function papanHp(s){const l=$('#plis'),o=el('ol'),r=Object.entries(S.rek||{}).ma
 function chipPemain(){const q=$('#pmn');if(!q)return;const p=S.per,h=p&&p.t===hariWib()&&p.h;q.replaceChildren(muka(S.who));const t=el('span');t.append(el('strong','',S.nama||'Nama lo'),el('small','',h?'#'+angka(h[0])+' hari ini':S.nama?'Pemain':'Isi dulu, yuk'));q.append(t)}
 function bukaPemain(){$('#pnama').value=S.nama||'';$('#pket').textContent='Muncul di papan skor. Nama panggilan aja, jangan nama lengkap atau nomor HP.';$('#pket').classList.remove('sl');const p=S.per,s=$('#pst');s.replaceChildren();const top=Math.max(0,...Object.values(S.rek||{}));for(const[a,b]of[['Perjalanan',angka(S.ronde|0)],['Tepat waktu',angka(S.tepat|0)],['Skor tertinggi',angka(top)],['Peringkat',p&&p.a?'#'+angka(p.a[0]):'-']]){const d=el('div','',a);d.append(el('b','',b));s.append(d)}$('#pemain').classList.add('on')}
 async function simpanPemain(){const n=rapiNama($('#pnama').value),k=$('#pket'),sl=s=>{k.textContent=s;k.classList.add('sl')};if([...n].length<2)return sl('Isi minimal dua huruf.');const b=$('#psim');b.disabled=true;try{if(UMUM&&(n!==S.nama||S.sid)){const x=await api('nama',{p:kodeHp(),n,w:S.who}).catch(()=>null);if(x?.e==='nama')return sl('Nama itu nggak bisa dipakai. Coba yang lain.');if(x?.ok){S.sid=x.i;PPC={}}}S.nama=n;save();$('#pemain').classList.remove('on');chipPemain();fx.good()}finally{b.disabled=false}}
-/* ---------------- video pembuka: diputar selagi gamenya dimuat ---------------- */
-let tirai=0,siapMain=0;
-function pembuka(ulang){const v=$('#bv'),b=$('#buka');if(!ulang&&(S.buka||RM||navigator.connection?.saveData||TNT)){return}tirai=1;b.classList.add('on');b.classList.toggle('ulang',!!ulang);v.muted=!ulang||!S.snd;v.src='pembuka.mp4';v.loop=false;suaraPembuka();v.onended=()=>{if(siapMain)tutupPembuka()};v.play().catch(()=>{});if(ulang){diam();labelPembuka()}}
-function labelPembuka(p){const b=$('#bl');if(siapMain){b.disabled=false;b.textContent=$('#buka').classList.contains('ulang')?'Tutup':'Main'}else{b.disabled=true;b.textContent='Memuat '+(p|0)+'%'}$('#bm i').style.width=(siapMain?100:p|0)+'%'}
+/* ---------------- layar masuk dan video pembuka ----------------
+   Browser HP baru mengizinkan suara setelah layar disentuh. Jadi selalu ada satu ketukan "Mulai" di depan:
+   sekalian isi nama, dan dari ketukan itu suara video dan musik beranda dibuka.
+   tirai: 0 tidak ada, 1 layar masuk, 2 video jalan, 3 nunggu gamenya selesai dimuat */
+let tirai=0,siapMain=0,namaTolak='';
+const VB=2;
+function gerbang(){const b=$('#buka'),v=$('#bv');tirai=1;b.classList.add('on','gb');if(S.buka!==VB)S.snd=1;$('#gnm').hidden=!!S.nama;const t=TNT?TNT.n+' nantangin lo! '+angka(TNT.s)+' poin, '+HOME[TNT.o]+' ke '+OFFICE[TNT.d]:S.nama?'Halo lagi, '+S.nama+'!':'';$('#gt').textContent=t;$('#gt').hidden=!t;
+ if(S.buka!==VB&&!RM&&!navigator.connection?.saveData&&!TNT){v.preload='auto';v.src='pembuka.mp4';v.load()}}
+function masuk(){if(tirai!==1)return;const n=rapiNama($('#gn').value);if(!S.nama&&n){if([...n].length<2){$('#gk').textContent='Isi minimal dua huruf, atau kosongin aja.';$('#gk').classList.add('sl');return}S.nama=n;save();cekNama(n)}
+ $('#gn').blur();if(S.snd)au(1);$('#buka').classList.remove('gb');if($('#bv').getAttribute('src'))putar();else{tirai=3;$('#bs').hidden=true;labelPembuka(muatP);if(siapMain)tutupPembuka()}}
+/* nama diperiksa server sambil video jalan; kalau ditolak, ditanya lagi di beranda */
+function cekNama(n){if(!UMUM)return;api('nama',{p:kodeHp(),n,w:S.who}).then(x=>{if(x.e==='nama'){if(S.nama===n){S.nama='';save()}namaTolak=n;if(!tirai)tanyaLagi()}else if(x.ok&&S.nama===n){S.sid=x.i;S.nama=x.n||n;save();chipPemain()}}).catch(()=>{})}
+function tanyaLagi(){if(!namaTolak)return;const s=namaTolak;namaTolak='';chipPemain();bukaPemain();$('#pket').textContent='"'+s+'" nggak bisa dipakai. Coba nama lain.';$('#pket').classList.add('sl')}
+function putar(){const v=$('#bv');tirai=2;$('#bs').hidden=false;v.muted=!S.snd;v.onended=()=>{if(siapMain)tutupPembuka()};v.onerror=()=>{if(tirai===2){tirai=3;$('#bs').hidden=true;if(siapMain)tutupPembuka()}};suaraPembuka();labelPembuka(muatP);const p=v.play();p?.catch?.(e=>{if(tirai!==2||e?.name==='AbortError')return;v.muted=true;suaraPembuka();v.play().catch(()=>{tirai=3;if(siapMain)tutupPembuka()})})}
+function pembuka(){const b=$('#buka'),v=$('#bv');b.classList.add('on','ulang');v.src='pembuka.mp4';putar()}
+let muatP=0;
+function labelPembuka(p){if(p!=null)muatP=p|0;const b=$('#bl');if(siapMain){b.disabled=false;b.textContent=$('#buka').classList.contains('ulang')?'Tutup':'Main'}else{b.disabled=true;b.textContent='Memuat '+muatP+'%'}$('#bm i').style.width=(siapMain?100:muatP)+'%'}
 function suaraPembuka(){const m=$('#bv').muted;$('#bs').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path d="'+(m?'M17 9.500l4 5M21 9.500l-4 5':'M17 9a4.500 4.500 0 010 6')+'"/></svg>'+(m?'Suara':'');$('#bs').setAttribute('aria-label',m?'Nyalakan suara':'Matikan suara')}
-function tutupPembuka(){const b=$('#buka'),v=$('#bv');if(!tirai)return;tirai=0;loncat=2;S.buka=1;save();b.classList.add('pergi');setTimeout(()=>{b.classList.remove('on','pergi','ulang');v.pause();v.removeAttribute('src');v.load()},260);chipPemain()}
-function gameSiap(){siapMain=1;labelPembuka();const v=$('#bv');if(tirai&&(v.ended||v.error||v.paused&&v.currentTime===0&&v.readyState<2))tutupPembuka();chipPemain()}
+function tutupPembuka(){const b=$('#buka'),v=$('#bv');if(!tirai)return;const vid=v.getAttribute('src');tirai=0;loncat=2;if(vid)S.buka=VB;save();b.classList.add('pergi');v.pause();if(S.snd)au();setTimeout(()=>{b.classList.remove('on','pergi','ulang','gb');if(vid){v.removeAttribute('src');v.load()}},260);lukisHome();tanyaLagi()}
+function gameSiap(){siapMain=1;labelPembuka();const v=$('#bv');if(tirai===3||tirai===2&&(v.ended||v.error))tutupPembuka();chipPemain()}
 /* ---------------- pasang tombol ---------------- */
 function pasangPemain(){bacaTantangan();
  $('#pmn').onclick=()=>{au();fx.tap();bukaPemain()};$('#bpp').onclick=()=>{au();fx.tap();bukaPapan()};$('#ptp').onclick=()=>{fx.tap();tutupPapan()};
@@ -61,4 +74,6 @@ function pasangPemain(){bacaTantangan();
  $('#fpm').onsubmit=e=>{e.preventDefault();$('#pnama').blur();simpanPemain()};$('#pbt').onclick=()=>{fx.tap();$('#pemain').classList.remove('on')};
  $('#bs').onclick=()=>{const v=$('#bv');v.muted=!v.muted;S.snd=v.muted?0:1;save();suaraPembuka();if(v.paused&&!v.ended)v.play().catch(()=>{});lukisHome()};
  $('#bl').onclick=()=>{if(!siapMain)return;if(S.snd)au();fx.tap();tutupPembuka()};
- $('#btn').onclick=()=>{fx.tap();pembuka(1)};pembuka();labelPembuka(0);chipPemain()}
+ $('#btn').onclick=()=>{fx.tap();pembuka()};$('#gb').onsubmit=e=>{e.preventDefault();masuk()};
+ /* papan ketik iPhone suka meninggalkan halaman tergeser */
+ document.addEventListener('focusout',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>scrollTo(0,0),60)});gerbang();labelPembuka(0);chipPemain()}

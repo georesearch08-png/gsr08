@@ -89,10 +89,10 @@ function hening(){
   if(HN.paused)HN.play().catch(()=>{});
  }catch{}
 }
-function au(){
+function au(ringan){
  if(!S.snd)return;
  try{
-  hening();
+  if(!ringan)hening();
   if(!AC){
    AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();FG=AC.createGain();MG.gain.value=.62;FG.gain.value=1.15;
    const hp=AC.createBiquadFilter(),cp=AC.createDynamicsCompressor(),up=AC.createGain(),lim=AC.createDynamicsCompressor(),out=AC.createGain();hp.type='highpass';hp.frequency.value=105;cp.threshold.value=-26;cp.ratio.value=4;cp.attack.value=.004;cp.release.value=.16;up.gain.value=1.9;lim.threshold.value=-7;lim.ratio.value=20;lim.knee.value=2;lim.attack.value=.001;lim.release.value=.08;out.gain.value=.82;
@@ -138,7 +138,7 @@ const SONG={
  lrt:{b:96,r:116.5,ch:[0,5,3,7],ld:[19,null,null,17,15,null,17,null,null,12,null,null,15,null,null,null, 17,null,null,19,22,null,19,null,null,17,15,null,12,null,null,null]}
 };
 function seq(){
- if(!AC||!S.snd||document.hidden){if(AC)mNext=AC.currentTime+.1;return}
+ if(!AC||!S.snd||document.hidden||tirai){if(AC)mNext=AC.currentTime+.1;return}
  const s=SONG[mSong]||SONG.home,q4=60/s.b/4/(mCepat?1.18:1);
  while(mNext<AC.currentTime+.22){
   const i=mStep%16,bar=(mStep/16|0),ch=s.ch[bar%4],t=mNext+(i%2?q4*.12:0);

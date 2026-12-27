@@ -145,8 +145,8 @@ claude-share:not(:defined){display:none}
 .ket{font-size:13px;font-weight:600;color:#48646c;line-height:1.35}.ket.sl{color:#b01c1c}
 .hsl .tnt{color:#0f6fa8}
 #pkt{margin:0 0 10px}#pkt.brs{display:flex;align-items:center;justify-content:space-between;gap:10px}#pkt:empty{display:none}
-.fnm{display:flex;gap:8px;margin-bottom:5px}.fnm input,#pnama{flex:1;min-width:0;height:48px;border:3px solid var(--ink);border-radius:13px;padding:0 12px;font:700 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff}.fnm button,.ulg{flex:none;min-height:48px;padding:0 14px;border-radius:13px;background:var(--ink);color:#fff;font-weight:800;font-size:15px}
-.fnm input:focus,#pnama:focus{outline:3px solid var(--sun);outline-offset:1px}
+.fnm{display:flex;gap:8px;margin-bottom:5px}.fnm input,#pnama,#gn{flex:1;min-width:0;height:48px;border:3px solid var(--ink);border-radius:13px;padding:0 12px;font:700 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff}.fnm button,.ulg{flex:none;min-height:48px;padding:0 14px;border-radius:13px;background:var(--ink);color:#fff;font-weight:800;font-size:15px}
+.fnm input:focus,#pnama:focus,#gn:focus{outline:3px solid var(--sun);outline-offset:1px}
 .prk{display:flex;align-items:center;gap:11px;width:100%;background:var(--sun);border-radius:14px;padding:7px 12px 8px;text-align:left}.prk>b{font-size:26px;line-height:1}.prk span{flex:1;line-height:1.25}.prk strong{display:block;font-size:14.5px;font-weight:800}.prk small{font-size:13px;font-weight:700}.prk svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 #papan{background:rgba(10,42,52,.72);z-index:8;justify-content:flex-end}
@@ -162,6 +162,7 @@ a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 #pemain{background:rgba(10,42,52,.72);align-items:center;justify-content:center;padding:20px;z-index:9}#pemain>div{background:#fff;border-radius:24px;padding:18px 18px 16px;width:100%;max-width:340px}#pemain h2{font-size:24px;margin-bottom:10px}#pemain label{display:block;font-weight:800;font-size:14px;margin-bottom:5px}#pnama{width:100%;margin-bottom:6px}#pemain .btn2{width:100%;margin-top:8px}#pst{flex-wrap:wrap}#pst div{flex:1 0 40%}
 #buka{z-index:12;background:#7fb4dd}#buka video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#buka.pergi{opacity:0;transition:opacity .25s}
 #bs{flex:none;display:flex;align-items:center;gap:7px;height:52px;padding:0 14px;border-radius:15px;background:#fff;font-weight:800;font-size:15px;box-shadow:inset 0 -4px 0 var(--line)}#bs svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.bbr{display:flex;gap:8px}.bbr .btn{flex:1;min-height:52px;height:52px;padding:4px 10px 8px;font-size:22px;border-radius:15px}
+#gb{display:none;margin-top:auto;position:relative;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 18px}#buka.gb #gb{display:block}#buka.gb .bbw{display:none}#buka.gb video{object-position:50% 0}#gt{font-size:21px;line-height:1.18;margin-bottom:12px}#gt[hidden],#gnm[hidden],#bs[hidden]{display:none}#gb label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}#gn{width:100%;height:52px;margin-bottom:6px}#gb .ket{margin-bottom:12px}
 .bbw{margin-top:auto;padding:0 12px 12px;position:relative}#bm{height:8px;border-radius:4px;background:rgba(255,255,255,.65);overflow:hidden;margin-bottom:7px}#bm i{display:block;height:100%;width:0;background:var(--sun)}
 @media(max-width:380px){.hsl .an{font-size:47px}.cap{font-size:17px;right:12px}}
 @media(max-height:700px){#pil div{padding:5px 6px 6px}#pil b{font-size:16px;margin-top:2px}#pil small{display:none}#pil.on~#toast{top:280px}}
@@ -200,10 +201,10 @@ a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 <p>Game ini enggak berafiliasi dengan operator angkutan mana pun.</p><button class="btn" id="tkr">Tutup</button></div></section>
 <section class="lay" id="papan"><div class="ppn"><header><h2 class="big">Papan skor</h2><button class="ico" id="ptp" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="ptab"></div><div id="plis" aria-live="polite"></div><p id="pkk"></p></div></section>
 <section class="lay" id="pemain"><div role="dialog" aria-label="Pemain"><h2 class="big">Pemain</h2><form id="fpm"><label for="pnama">Nama panggilan</label><input id="pnama" maxlength="14" autocomplete="off" enterkeyhint="done"><p class="ket" id="pket"></p><div class="rin" id="pst"></div><button class="btn" id="psim">Simpan</button></form><button class="btn2" id="pbt">Batal</button></div></section>
-<section class="lay" id="buka"><video id="bv" muted playsinline preload="none" poster="pembuka.jpg"></video><div class="bbw"><div id="bm"><i></i></div><div class="bbr"><button id="bs" aria-label="Nyalakan suara">Suara</button><button class="btn" id="bl" disabled>Memuat 0%</button></div></div></section>
+<section class="lay" id="buka"><video id="bv" playsinline preload="none" poster="pembuka.jpg"></video><form id="gb"><p class="big" id="gt" hidden></p><div id="gnm"><label for="gn">Nama lo buat papan skor</label><input id="gn" maxlength="14" placeholder="Nama panggilan" autocomplete="off" enterkeyhint="go"><p class="ket" id="gk">Nama panggilan aja. Boleh dikosongin.</p></div><button class="btn">Mulai</button></form><div class="bbw"><div id="bm"><i></i></div><div class="bbr"><button id="bs" aria-label="Nyalakan suara">Suara</button><button class="btn" id="bl" disabled>Memuat 0%</button></div></div></section>
 <div id="msg"></div>
 </main>
-<script src="data.js?v=e163521e"></script>
+<script src="data.js?v=a86611f0"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="orang.js?v=d1d6f3e9"></script>
 <script src="tekstur.js?v=ab27cb4d"></script>
@@ -218,7 +219,7 @@ a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 <script src="pilih.js?v=9ce6c893"></script>
 <script src="darurat.js?v=22316b9b"></script>
 <script src="sambung.js?v=34e0d53a"></script>
-<script src="pemain.js?v=c49a8e0e"></script>
-<script src="main.js?v=4bdf30af"></script>
+<script src="pemain.js?v=973f3bd2"></script>
+<script src="main.js?v=be5ef5ff"></script>
 </body>
 </html>

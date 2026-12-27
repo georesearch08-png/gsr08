@@ -258,7 +258,7 @@ for(const t of ['pointerup','pointercancel'])cv.addEventListener(t,e=>{if(e.poin
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||tirai)return;if(e.key==='Escape'){jedaOn?lanjut():jeda();return}if(e.key.startsWith('Arrow')){if(st==='home'&&!e.repeat&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))ganti(e.key==='ArrowLeft'?-1:1);kd[e.key]=1;if(hintOn&&st==='lari')hint(0);e.preventDefault()}});
 addEventListener('keyup',e=>{kd[e.key]=0});addEventListener('blur',()=>{for(const k in kd)kd[k]=0});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){jeda();diam();if(tirai)$('#bv').pause()}else if(tirai){$('#bv').play().catch(()=>{})}else if(AC&&!jedaOn)au()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){jeda();diam();if(tirai===2)$('#bv').pause()}else if(tirai){if(tirai===2&&!$('#bv').ended)$('#bv').play().catch(()=>{})}else if(AC&&!jedaOn)au()});
 /* browser baru mengizinkan suara setelah ketukan; tiap ketukan memastikan suaranya hidup */
 let cekS=0;for(const t of ['touchend','pointerup','click','keydown'])addEventListener(t,()=>{if(!S.snd||jedaOn||!ren||tirai)return;au();if(!cekS){cekS=1;setTimeout(()=>{if(AC&&AC.state!=='running'){toast('Suara masih ketahan. Tap layar sekali lagi.',3.5);cekS=0}},900)}},{capture:true,passive:true});
 /* ---------------- putaran ---------------- */
@@ -268,7 +268,7 @@ function frame(t){requestAnimationFrame(frame);let ms=akhir?t-akhir:16;akhir=t;i
  if(ms<120&&!document.hidden&&!wp){lm+=ms;if(++lmN===80){if(lm/80<=23)lmB=0;else if(++lmB>=2){lmB=0;lambat()}lm=lmN=0}}}
 /* mematikan bayangan menyusun ulang semua bahan, jadi cuma dilakukan di beranda atau sebelum berangkat, jangan di tengah lari */
 function lambat(){const n=st==='home'||st==='hasil';if(byg&&n){byg=0;sun.castShadow=false}else{if(pr>.8){pr=Math.max(.8,pr-.35);ren.setPixelRatio(pr);ukur()}else if(byg)bygN=1;irit=1}}
-function gagal(s){if(tirai){tirai=0;$('#buka').classList.remove('on');$('#bv').pause()}const m=$('#msg');m.textContent=s;m.style.display='block';$('#lari').textContent='Enggak bisa jalan'}
+function gagal(s){if(tirai){tirai=0;$('#buka').classList.remove('on','gb');$('#bv').pause()}const m=$('#msg');m.textContent=s;m.style.display='block';$('#lari').textContent='Enggak bisa jalan'}
 function boot(d){
  load();if(d&&d.S&&(d.S.rev|0)>=(S.rev|0))S={...S,...d.S};if(!S.rek)S.rek={};if(!RT[S.o])S.o='bekasi';if(!OFFICE[S.d])S.d='scbd';if(!WHO[S.who])S.who=0;pasangPemain();
  if(!window.THREE)return gagal('Gambar 3D-nya belum kemuat. Cek internet, lalu muat ulang halaman.');
