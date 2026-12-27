@@ -1,0 +1,23 @@
+{
+ "name": "Kejar Absen",
+ "short_name": "Kejar Absen",
+ "lang": "id",
+ "start_url": "https://georesearch08-png.github.io/gsr08/kejar-absen/",
+ "scope": "https://georesearch08-png.github.io/gsr08/kejar-absen/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0f4452",
+ "theme_color": "#0f4452",
+ "icons": [
+  {
+   "src": "https://georesearch08-png.github.io/gsr08/kejar-absen/ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://georesearch08-png.github.io/gsr08/kejar-absen/ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

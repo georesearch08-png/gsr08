@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<base href="https://georesearch08-png.github.io/gsr08/kejar-absen/">
+<title>Kejar Absen: game komuter Jakarta</title>
+<meta name="description" content="Lari dari rumah sampai kantor naik KRL, MRT, LRT, TransJakarta, JakLingko dan angkot. Geser jempol, jangan telat. Gratis di browser HP.">
+<link rel="canonical" href="https://georesearch08-png.github.io/gsr08/kejar-absen/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Kejar Absen"><meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kejar Absen: game komuter Jakarta"><meta property="og:description" content="Lari dari rumah sampai kantor naik KRL, MRT, LRT, TransJakarta, JakLingko dan angkot. Geser jempol, jangan telat. Gratis di browser HP."><meta property="og:url" content="https://georesearch08-png.github.io/gsr08/kejar-absen/">
+<meta property="og:image" content="https://georesearch08-png.github.io/gsr08/kejar-absen/bagikan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Tokoh kartun loncat turun dari bus di Jakarta, dengan judul Kejar Absen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4452">
+<link rel="icon" type="image/png" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#10323c;--soft:#e6f1f2;--red:#dc2f28;--redd:#a01c17;--sun:#ffc526;--line:#c9dcdf}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#0f4452;color:var(--ink);font:600 16px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:100%;width:min(100%,64vh);width:min(100%,64dvh);min-width:min(100%,330px);margin:0 auto;overflow:hidden;background:linear-gradient(#4aa3cf,#f8d9b4 60%,#ffc47a)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+input{user-select:text;-webkit-user-select:text}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+.big{font-family:"Bowlby One","Plus Jakarta Sans",sans-serif;font-weight:400}
+.lay{position:absolute;inset:0;display:none;flex-direction:column;pointer-events:none}
+.lay.on{display:flex}.lay>*{pointer-events:auto}
+.ico{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:inset 0 -3px 0 var(--line)}
+.ico svg{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:block;width:100%;min-height:62px;padding:12px 16px 16px;border-radius:18px;background:var(--red);color:#fff;font:400 26px/1.1 "Bowlby One","Plus Jakarta Sans",sans-serif;box-shadow:inset 0 -6px 0 var(--redd);text-align:center}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 var(--redd)}
+.btn[disabled]{background:#6f8b92;box-shadow:inset 0 -6px 0 #56727a}
+.btn2{flex:1;min-height:48px;border-radius:14px;background:var(--soft);font-weight:800;font-size:15px}
+/* beranda */
+.atas{position:relative;z-index:2;display:flex;justify-content:flex-end;gap:8px;padding:12px 14px 0}
+claude-share{--claude-background:#fff;--claude-color:#10323c;--claude-height:46px;--claude-radius:14px}
+.kain{margin:8px 22px 0;padding:12px 6px 27px;text-align:center;position:relative;background:linear-gradient(#fffdf4,#fffdf4) top/100% calc(100% - 15px) no-repeat,repeating-linear-gradient(118deg,var(--red) 0 11px,var(--sun) 11px 21px) bottom/100% 15px no-repeat;box-shadow:0 7px 0 rgba(8,38,46,.18);transform:rotate(-1.4deg)}
+.kain::before,.kain::after{content:"";position:absolute;top:-24px;width:3px;height:30px;background:#6b4a33}
+.kain::before{left:6px;transform:rotate(-24deg)}.kain::after{right:6px;transform:rotate(24deg)}
+.kain h1{font-size:clamp(29px,9.7vw,40px);line-height:1;white-space:nowrap;color:#e01f6b;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;letter-spacing:.5px}
+@media(min-width:460px){.kain h1{font-size:42px}}
+.orang{flex:1;display:flex;align-items:flex-end;justify-content:space-between;padding:0 12px 6px;pointer-events:none}
+.orang button{pointer-events:auto;align-self:center;margin-top:40px}
+.plat{align-self:flex-end;text-align:center;background:var(--ink);color:#fff;border-radius:13px;padding:7px 12px 8px;font-size:14px;line-height:1.3;max-width:238px}
+.plat b{display:block;font-size:18px;line-height:1.2}
+.bawah{background:#fff;border-radius:24px 24px 0 0;padding:14px 16px 10px}
+.krd{display:block;width:100%;min-height:30px;margin-top:4px;text-align:center;font-size:13px;font-weight:600;color:#48646c}.krd u{text-underline-offset:3px}
+#muat{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:-4px 0 8px}#muat i{display:block;height:100%;width:0;background:var(--red)}
+.baris{display:flex;align-items:center;gap:10px}
+.baris+.baris{margin-top:8px}
+.baris>span{width:54px;flex:none;font-weight:800;font-size:15px}
+.pil{position:relative;flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.pil::-webkit-scrollbar{display:none}
+.pil button{flex:1 0 auto;min-height:44px;padding:0 10px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14.5px;white-space:nowrap}
+#po button{padding:0 8px;font-size:14px}
+.pil button[aria-pressed=true]{background:var(--ink);color:#fff}
+.jalur{display:flex;align-items:center;gap:0;margin:12px 0 11px}
+.jalur i{flex:1;height:5px;background:var(--line);min-width:6px}
+.jalur b{color:#fff;font-size:13px;font-weight:800;border-radius:7px;padding:3px 7px;line-height:1.3}
+.jalur em{font-style:normal;font-size:14px;font-weight:700;margin-left:10px;white-space:nowrap}
+/* main */
+#hud .r1{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 12px 0;pointer-events:none}
+#hud .skor{width:108px;color:#fff;font-size:27px;line-height:1.1;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+@media(max-width:400px){#hud .skor.pj{font-size:22px}}
+#hud .kmb{font-size:20px;color:var(--sun);height:26px}
+#hud .tm{background:var(--ink);color:#fff;border-radius:16px;padding:6px 14px 7px;text-align:center;font-size:13px;line-height:1.2;min-width:112px}
+#hud .tm b small{font-size:16px}
+#gwt{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 46%,rgba(220,28,20,.62))}
+#awas{position:absolute;left:0;right:0;top:142px;text-align:center;pointer-events:none;opacity:0;transform:scale(.6)}
+#awas span{display:inline-block;max-width:92%;background:#ffc526;color:#10323c;border:4px solid #10323c;border-radius:13px;padding:7px 14px 9px;font:400 20px/1.15 "Bowlby One","Plus Jakarta Sans",sans-serif}
+#awas i{display:block;height:0}
+#awas.hj span{background:#35e07d}
+#awas.on{opacity:1;transform:none;animation:awas .34s cubic-bezier(.2,1.7,.4,1)}
+@keyframes awas{from{opacity:0;transform:scale(.4)}}
+#toast{position:absolute;left:50%;top:212px;transform:translate(-50%,-12px);max-width:86%;background:#14282f;color:#ffb02e;border-radius:9px;padding:8px 14px;font-weight:800;font-size:16px;line-height:1.25;text-align:center;opacity:0;transition:.2s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#hud .tm span{display:block;max-width:122px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hud .tm b{display:block;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums}
+#hud .tm.gawat{background:var(--red)}
+#hud .kn{width:108px;display:flex;justify-content:flex-end}#hud .kn button{pointer-events:auto}
+#hud .str{position:relative;display:flex;height:20px;margin:10px 16px 0;border-radius:7px;box-shadow:0 0 0 3px #fff;background:#fff;gap:3px;pointer-events:none}
+#hud .str i{flex:1;border-radius:5px;color:#fff;font:800 13px/20px "Plus Jakarta Sans",sans-serif;text-align:center}
+#hud .str s{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--sun);border:5px solid var(--ink);box-shadow:0 0 0 3px #fff}
+/* pilih jalur: dua kartu seperti papan stasiun */
+#pil{position:absolute;left:10px;right:10px;top:200px;display:none;gap:8px;pointer-events:none}
+#pil.on{display:flex;animation:awas .3s cubic-bezier(.2,1.6,.4,1)}
+#pil div{position:relative;flex:1;background:var(--ink);color:#fff;border:4px solid #fff;border-radius:15px;padding:8px 8px 9px;text-align:center;opacity:.86;transition:transform .12s}
+#pil i{display:inline-block;font:800 12px/1.35 "Plus Jakarta Sans",sans-serif;border-radius:6px;padding:1px 7px}
+#pil b{display:block;font-size:19px;line-height:1.1;margin-top:4px;font-weight:400}
+#pil small{display:block;font-size:13px;font-weight:700;color:#bfe3ea;margin-top:2px}
+#pil s{position:absolute;top:9px;width:0;height:0;border-block:8px solid transparent}
+#pil s.ki{left:9px;border-right:12px solid var(--sun)}#pil s.ka{right:9px;border-left:12px solid var(--sun)}
+#pil .di{opacity:1;border-color:var(--sun);transform:scale(1.04)}
+#pil .ok{background:#137a42;border-color:#8ff0b4}#pil .no{background:#b01c1c;border-color:#ffb3ab}
+#pil.on~#toast{top:312px}
+/* geseran: kursor yang ngikutin jempol */
+#geser{--x:0;position:absolute;left:50%;bottom:36px;width:min(64%,270px);height:22px;margin-left:calc(min(64%,270px)/-2);border-radius:11px;background:rgba(16,50,60,.62);border:3px solid rgba(255,255,255,.92);opacity:0;transition:opacity .2s;pointer-events:none}
+#geser.on{opacity:1}
+#geser i{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:rgba(255,255,255,.75)}#geser i:first-child{left:7px}#geser i:nth-child(2){right:7px}
+#geser b{position:absolute;top:50%;left:calc(50% + var(--x)*(50% - 26px));width:58px;height:42px;margin:-21px 0 0 -29px;border-radius:15px;background:var(--sun);border:4px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+#geser.pg b{background:#fff}
+#geser svg{width:30px;height:24px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#wipe.ns b{margin-top:60px;font-size:27px;padding:7px 18px}#wipe.ns p{font-size:41px}
+.hsl .nys{color:#b01c1c}
+#hint{position:absolute;left:0;right:0;bottom:104px;text-align:center;pointer-events:none;display:none}
+#hint span{display:inline-block;background:#fff;border-radius:14px;padding:9px 16px;font-weight:800;font-size:18px}
+#hint svg{display:block;width:70px;height:70px;margin:0 auto 8px;animation:gsr 1.5s ease-in-out infinite}
+@keyframes gsr{0%,100%{transform:translateX(-62px)}50%{transform:translateX(62px)}}
+.pop{position:absolute;left:0;top:0;color:#fff;font-size:24px;line-height:1;white-space:nowrap;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;pointer-events:none;will-change:transform,opacity}
+#wipe{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;will-change:transform}
+#wipe::before{content:"";position:absolute;left:-20px;right:-20px;top:13%;height:19%;background:repeating-linear-gradient(90deg,transparent 0 16px,#17343f 16px 118px,transparent 118px 134px);border-block:7px solid rgba(255,255,255,.9)}
+#wipe::after{content:"";position:absolute;left:0;right:0;bottom:12%;height:26px;background:rgba(255,255,255,.92);border-bottom:12px solid var(--sun)}
+#wm{display:none}
+#wipe.pt{justify-content:flex-start;padding-top:8%}#wipe.pt::before{display:none}#wipe.pt #wm{display:block;width:calc(100% - 28px);height:52%}#wipe.pt b{margin-top:20px}#wipe.pt::after{bottom:5%}#wipe.pt p{font-size:31px;margin-top:10px}#wipe.pt small{margin-top:8px}
+#lok{position:absolute;left:12px;right:12px;top:118px;text-align:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(8,28,36,.9),0 0 8px rgba(8,28,36,.55);pointer-events:none}
+#osm{position:absolute;right:8px;bottom:6px;display:none;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(8,28,36,.95),0 0 5px rgba(8,28,36,.6);pointer-events:none}
+#wipe b{background:#fff;border-radius:12px;padding:5px 15px;font-size:22px;font-weight:800;margin-top:90px}
+#wipe p{font-size:34px;line-height:1.08;margin:14px 24px 0}
+#wipe small{font-size:18px;font-weight:700;margin:12px 24px 0}
+/* hasil */
+.hsl{margin-top:auto;background:#fff;border-radius:24px 24px 0 0;padding:16px 18px 18px;position:relative}
+.hsl .an{font-size:58px;line-height:1;font-variant-numeric:tabular-nums}
+.hsl p{font-size:15px;font-weight:700}
+.cap{position:absolute;right:16px;top:16px;border:4px solid currentColor;border-radius:12px;padding:6px 12px 8px;font-size:19px;line-height:1.08;text-align:center;transform:rotate(-8deg);animation:cap .32s cubic-bezier(.2,1.6,.5,1) both .35s}
+@keyframes cap{from{transform:rotate(-20deg) scale(2.4);opacity:0}}
+.rin{display:flex;gap:6px;margin:12px 0}
+.rin div{flex:1;background:var(--soft);border-radius:12px;padding:7px 8px;font-size:12.5px;line-height:1.3}
+.rin b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.dua{display:flex;gap:9px;margin-top:9px}
+#kredit{background:rgba(10,42,52,.72);align-items:center;justify-content:center;padding:20px;z-index:9}#kredit>div{background:#fff;border-radius:24px;padding:18px 20px 20px;width:100%;max-width:340px;max-height:86%;overflow:auto;font-size:14px;line-height:1.45;font-weight:500}#kredit p+p{margin-top:9px}#kredit h2{font-size:23px;margin-bottom:8px}#kredit a{color:#0f6fa8;font-weight:700}#kredit .btn{margin-top:14px;min-height:54px;font-size:21px}
+#jeda{background:rgba(10,42,52,.72);align-items:center;justify-content:center;padding:26px}
+#jeda>div{background:#fff;border-radius:24px;padding:20px;width:100%;max-width:320px}
+#jeda .btn{margin-top:14px}
+#msg{position:absolute;left:24px;right:24px;top:44%;text-align:center;background:#fff;border-radius:16px;padding:16px;display:none}
+/* pemain, papan skor, pembuka */
+.krd{display:flex;justify-content:center;gap:16px}.krd button{min-height:30px;font-weight:600}.krd u{text-underline-offset:3px}
+#pmn{margin-right:auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;height:46px;padding:0 13px 0 4px;box-shadow:inset 0 -3px 0 var(--line);text-align:left;min-width:0}
+#pmn span{display:block;line-height:1.15;min-width:0}#pmn strong{display:block;font-size:15px;font-weight:800;max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pmn small{font-size:12px;font-weight:700;color:#48646c}
+claude-share:not(:defined){display:none}
+.muka{display:block;flex:none;width:38px;height:38px;border-radius:11px;background:#ffc526 url(wajah.webp) 0 0/500% 100%}
+.ket{font-size:13px;font-weight:600;color:#48646c;line-height:1.35}.ket.sl{color:#b01c1c}
+.hsl .tnt{color:#0f6fa8}
+#pkt{margin:0 0 10px}#pkt.brs{display:flex;align-items:center;justify-content:space-between;gap:10px}#pkt:empty{display:none}
+.fnm{display:flex;gap:8px;margin-bottom:5px}.fnm input,#pnama{flex:1;min-width:0;height:48px;border:3px solid var(--ink);border-radius:13px;padding:0 12px;font:700 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff}.fnm button,.ulg{flex:none;min-height:48px;padding:0 14px;border-radius:13px;background:var(--ink);color:#fff;font-weight:800;font-size:15px}
+.fnm input:focus,#pnama:focus{outline:3px solid var(--sun);outline-offset:1px}
+.prk{display:flex;align-items:center;gap:11px;width:100%;background:var(--sun);border-radius:14px;padding:7px 12px 8px;text-align:left}.prk>b{font-size:26px;line-height:1}.prk span{flex:1;line-height:1.25}.prk strong{display:block;font-size:14.5px;font-weight:800}.prk small{font-size:13px;font-weight:700}.prk svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+#papan{background:rgba(10,42,52,.72);z-index:8;justify-content:flex-end}
+.ppn{background:#fff;border-radius:24px 24px 0 0;height:88%;display:flex;flex-direction:column;padding:14px 14px 12px}
+.ppn header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ppn h2{font-size:25px;line-height:1.1}.ppn header .ico{background:var(--soft);box-shadow:none}
+#ptab{display:flex;gap:6px;margin-bottom:10px}#ptab button{flex:1 1 auto;min-height:42px;padding:0 6px;border-radius:12px;background:var(--soft);font-weight:800;font-size:14px;white-space:nowrap}#ptab button[aria-pressed=true]{background:var(--ink);color:#fff}
+#plis{flex:1;overflow-y:auto;margin:0 -14px;padding:0 14px;overscroll-behavior:contain;touch-action:pan-y}#plis ol{list-style:none;margin:0;padding:0}
+#plis li{display:flex;align-items:center;gap:10px;padding:7px 6px;border-bottom:2px solid var(--soft)}#plis li.aku{background:#fff3cf;border-radius:12px;border-color:transparent}
+#plis .no{width:30px;flex:none;text-align:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}#plis .j1 .no,#plis .j2 .no,#plis .j3 .no{border-radius:9px;line-height:28px;color:#fff;background:#b45309}#plis .j1 .no{background:#dc2f28}#plis .j2 .no{background:#0f6fa8}
+#plis .nm{flex:1;min-width:0;line-height:1.25}#plis strong{display:block;font-size:16px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plis small{display:block;font-size:12.5px;font-weight:600;color:#48646c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plis .sk{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.ksg{padding:22px 10px;text-align:center;font-size:15px;font-weight:600;color:#48646c}
+#pkk{border-top:3px solid var(--ink);padding-top:10px;text-align:center;font-size:15px;font-weight:800;min-height:34px}
+#pemain{background:rgba(10,42,52,.72);align-items:center;justify-content:center;padding:20px;z-index:9}#pemain>div{background:#fff;border-radius:24px;padding:18px 18px 16px;width:100%;max-width:340px}#pemain h2{font-size:24px;margin-bottom:10px}#pemain label{display:block;font-weight:800;font-size:14px;margin-bottom:5px}#pnama{width:100%;margin-bottom:6px}#pemain .btn2{width:100%;margin-top:8px}#pst{flex-wrap:wrap}#pst div{flex:1 0 40%}
+#buka{z-index:12;background:#7fb4dd}#buka video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#buka.pergi{opacity:0;transition:opacity .25s}
+#bs{flex:none;display:flex;align-items:center;gap:7px;height:52px;padding:0 14px;border-radius:15px;background:#fff;font-weight:800;font-size:15px;box-shadow:inset 0 -4px 0 var(--line)}#bs svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.bbr{display:flex;gap:8px}.bbr .btn{flex:1;min-height:52px;height:52px;padding:4px 10px 8px;font-size:22px;border-radius:15px}
+.bbw{margin-top:auto;padding:0 12px 12px;position:relative}#bm{height:8px;border-radius:4px;background:rgba(255,255,255,.65);overflow:hidden;margin-bottom:7px}#bm i{display:block;height:100%;width:0;background:var(--sun)}
+@media(max-width:380px){.hsl .an{font-size:47px}.cap{font-size:17px;right:12px}}
+@media(max-height:700px){#pil div{padding:5px 6px 6px}#pil b{font-size:16px;margin-top:2px}#pil small{display:none}#pil.on~#toast{top:280px}}
+@media(max-height:640px){.btn{min-height:54px;font-size:23px}.kain{padding:9px 10px 22px}.kain h1{font-size:33px}.bawah{padding-top:11px}.jalur{margin:9px 0 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+<canvas id="cv" aria-label="Layar game"></canvas>
+<section class="lay on" id="home">
+ <div class="atas"><button id="pmn" aria-label="Pemain"></button><button class="ico" id="bpp" aria-label="Papan skor"><svg viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4.500c0 3 1.500 4.500 3.700 4.700M16 6h3.500c0 3-1.500 4.500-3.700 4.700M12 14v3M8 20h8M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg></button><button class="ico" id="bsnd" aria-label="Suara"></button></div>
+ <div class="kain"><h1 class="big">Kejar Absen</h1></div>
+ <div class="orang"><button class="ico" id="wl" aria-label="Orang sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="plat"><b id="wn"></b><span id="wt"></span></div><button class="ico" id="wr" aria-label="Orang berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="bawah"><div class="baris"><span>Rumah</span><div class="pil" id="po"></div></div><div class="baris"><span>Kantor</span><div class="pil" id="pd"></div></div><div class="jalur" id="jl"></div><div id="muat"><i></i></div><button class="btn" id="lari" disabled>Memuat</button><div class="krd"><button id="bkr">Kota dari OpenStreetMap. <u>Kredit</u></button><button id="btn"><u>Video pembuka</u></button></div></div>
+</section>
+<section class="lay" id="hud"><div class="r1"><div><div class="skor big" id="sk">0</div><div class="kmb skor big" id="km"></div></div><div class="tm" id="tm"><span id="tl">Absen 09.00</span><b class="big" id="tv">08.00</b></div><div class="kn"><button class="ico" id="bj" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg></button></div></div><div class="str" id="sr"></div></section>
+<div id="lok"></div><div id="osm">© OpenStreetMap contributors</div>
+<div id="gwt"></div><div id="awas" role="alert"><i></i><span></span></div>
+<div id="pil" aria-hidden="true"></div>
+<div id="geser" aria-hidden="true"><i></i><i></i><b><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></b></div>
+<div id="toast" role="status"></div>
+<div id="pops"></div>
+<div id="hint"><svg viewBox="0 0 58 58"><path d="M27 54c-6 0-9-4-12-10l-4-8c-1-3 3-4 5-2l4 5V12c0-4 6-4 6 0v18c1-3 6-2 6 1 1-3 6-2 6 1 1-2 5-1 5 2v9c0 7-4 11-10 11z" fill="#fff" stroke="#10323c" stroke-width="3" stroke-linejoin="round"/></svg><span>Geser jempol buat nyelip</span></div>
+<div id="wipe"><canvas id="wm" aria-hidden="true"></canvas><b id="wk"></b><p class="big" id="wj"></p><small id="ws"></small></div>
+<section class="lay" id="hasil"></section>
+<section class="lay" id="jeda"><div role="dialog" aria-label="Jeda"><h2 class="big" style="font-size:26px">Jeda</h2><button class="btn" id="jl1">Lanjut</button><div class="dua"><button class="btn2" id="jl2">Suara</button><button class="btn2" id="jl3">Beranda</button></div></div></section>
+<section class="lay" id="kredit"><div role="dialog" aria-label="Kredit"><h2 class="big">Kredit</h2>
+<p><b>Kota:</b> gedung, jalan, kali, rel, pohon dan nama tempat dari <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, lisensi ODbL, lewat olahan data jaksim. Tampilan dinding gedung dan sebagian pohon jalan karangan.</p>
+<p><b>Langit, kendaraan, gedung, jalan dan daun:</b> bentuk dan teksturnya dibuat khusus buat game ini. Kendaraannya bentuk umum, bukan merek tertentu.</p>
+<p><b>Yang asli:</b> Gondangdia, Monas, Thamrin, Sudirman, Kuningan, Semanggi, Slipi, SCBD sampai Blok M. Daerah lain masih kota karangan. Ruko di PIK, Pluit dan Kelapa Gading dibuat menurut ciri ruko di sana, nama tokonya karangan.</p>
+<p><b>Peta rute:</b> jalur KRL, MRT dan LRT dari ModaHub dan PetakPeta (ODbL), jalur TransJakarta dari GTFS TransJakarta. Garis putus-putus cuma perkiraan.</p>
+<p><b>Orang:</b> tokoh kartunnya dibuat khusus buat game ini. Gerak lari dan jalannya diolah dari Microsoft Rocketbox, lisensi MIT, Copyright (c) 2020 Microsoft.</p>
+<p><b>Suara:</b> logat Betawi dan Jawa dibuat dengan model suara <a href="https://github.com/Wikidepia/indonesian-tts" target="_blank" rel="noopener">Wikidepia indonesian-tts</a>. Modelnya hanya boleh dipakai nonkomersial.</p>
+<p><b>Papan skor:</b> yang disimpan cuma nama panggilan, tokoh, rute, jam absen dan skor. Enggak ada login.</p>
+<p>Game ini enggak berafiliasi dengan operator angkutan mana pun.</p><button class="btn" id="tkr">Tutup</button></div></section>
+<section class="lay" id="papan"><div class="ppn"><header><h2 class="big">Papan skor</h2><button class="ico" id="ptp" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="ptab"></div><div id="plis" aria-live="polite"></div><p id="pkk"></p></div></section>
+<section class="lay" id="pemain"><div role="dialog" aria-label="Pemain"><h2 class="big">Pemain</h2><form id="fpm"><label for="pnama">Nama panggilan</label><input id="pnama" maxlength="14" autocomplete="off" enterkeyhint="done"><p class="ket" id="pket"></p><div class="rin" id="pst"></div><button class="btn" id="psim">Simpan</button></form><button class="btn2" id="pbt">Batal</button></div></section>
+<section class="lay" id="buka"><video id="bv" muted playsinline preload="none" poster="pembuka.jpg"></video><div class="bbw"><div id="bm"><i></i></div><div class="bbr"><button id="bs" aria-label="Nyalakan suara">Suara</button><button class="btn" id="bl" disabled>Memuat 0%</button></div></div></section>
+<div id="msg"></div>
+</main>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="orang.js"></script>
+<script src="tekstur.js"></script>
+<script src="dunia.js"></script>
+<script src="kota.js"></script>
+<script src="macet.js"></script>
+<script src="latar.js"></script>
+<script src="nyata.js"></script>
+<script src="peta.js"></script>
+<script src="ruko.js"></script>
+<script src="tantangan.js"></script>
+<script src="pilih.js"></script>
+<script src="darurat.js"></script>
+<script src="sambung.js"></script>
+<script src="pemain.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
