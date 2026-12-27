@@ -69,7 +69,7 @@ function gambarT(){if(!PN)siapT();let n=0;run.pn=run.pn.filter(p=>T-p.t<p.l);
  for(const p of run.pn){const u=T-p.t;for(let i=0;i<p.n&&n<60;i++){const z=p.z-i*p.d;if(z>P.z+2)continue;const a=.55+.45*Math.sin(u*13+(p.h?-1:1)*i*.9);W(p.x,z);_m.compose(_p.set(WX,.035,WZ),_q.setFromEuler(_e.set(0,WR+(p.h?0:Math.PI),0)),_s.setScalar(p.s*(.8+.25*a)*Math.min(1,u*8)));PN.setMatrixAt(n,_m);PN.setColorAt(n,_k.copy(col(p.b?(Math.floor(u*7)+i)%2?'#ff2a1c':'#2a62ff':p.h?'#18d468':'#ff2a1c')).multiplyScalar(.6+.4*a));n++}}
  PN.count=n;if(n){PN.instanceMatrix.needsUpdate=true;PN.instanceColor.needsUpdate=true}
  const c=run.cin;CN.visible=!!c&&st==='lari';if(CN.visible){W(c.x,P.z-.35);CN.position.set(WX,.03,WZ);const q=1+.18*Math.sin(T*14);CN.children[0].scale.set(q,1,q);const ok=Math.abs(P.x-c.x)<.46;for(const m of CN.children)m.material.color.copy(col(ok?'#1fd66b':'#ffb400'));CN.children[1].scale.setScalar(.2+.8*(c.p||0))}
- HJ_.visible=!!run.hujan&&st!=='home';if(HJ_.visible){HJ_.position.set(cam.position.x,-((T*15)%11),cam.position.z);HJ_.rotation.y=YAW(AKT)+(run.M.kend?WR:0)}
+ HJ_.visible=!!run.hujan&&!['home','selesai','hasil'].includes(st);if(HJ_.visible){HJ_.position.set(cam.position.x,-((T*15)%11),cam.position.z);HJ_.rotation.y=YAW(AKT)+(run.M.kend?WR:0)}
  let k=0;for(const c of CP)if(c.t<1){const u=c.t/1.5;_m.makeScale(c.s,c.s,c.s);_m.setPosition(c.x+c.vx*u,.1+c.vy*u-9*u*u,c.z+c.vz*u);CI.setMatrixAt(k++,_m)}CI.count=k;if(k)CI.instanceMatrix.needsUpdate=true}
 const _k=new THREE.Color;
 /* suasana hujan: langit kelabu, tanah lebih gelap */

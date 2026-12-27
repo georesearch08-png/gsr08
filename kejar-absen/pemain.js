@@ -1,7 +1,7 @@
 "use strict";
 /* Pemain, papan skor online, tantangan lewat link, dan video pembuka.
    Papan skor cuma hidup di versi publik. Tanpa sambungan, gamenya tetap jalan dan rekornya disimpan di HP. */
-const UMUM=!window.claude,API=location.hostname==='kejar-absen.netlify.app'?'':'https://kejar-absen.netlify.app';
+const UMUM=!window.claude,API='https://kejar-absen.netlify.app';/* selalu alamat lengkap: <base> di versi publik mengarah ke GitHub, jadi alamat pendek nyasar ke sana */
 const PPN={h:'Hari ini',m:'Minggu ini',a:'Sepanjang masa'};
 const hariWib=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
@@ -10,7 +10,7 @@ const rapiNama=s=>String(s||'').normalize('NFKC').replace(/[^\p{L}\p{N} ._'-]/gu
 async function api(j,b){const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(API+'/api/'+j,b?{method:'POST',body:JSON.stringify(b),signal:c.signal}:{signal:c.signal}),x=await r.json();x.ok=r.ok;return x}finally{clearTimeout(t)}}
 function kodeHp(){if(!S.pid){S.pid=crypto.randomUUID?crypto.randomUUID():[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');save()}return S.pid}
 /* karcis diambil waktu berangkat, dipakai sekali waktu setor skor */
-function karcis(r,n=0){if(!UMUM)return;api('mulai',{}).then(x=>{if(x.k)r.krc=x.k}).catch(()=>{if(n<2)setTimeout(()=>karcis(r,n+1),5000)})}
+function karcis(r,n=0){if(!UMUM)return;api('mulai',{}).then(x=>{if(x.k)r.krc=x.k}).catch(()=>{if(n<6)setTimeout(()=>karcis(r,n+1),4000)})}
 /* ---------------- tantangan dari link teman ---------------- */
 let TNT=null;
 function bacaTantangan(){try{const q=new URLSearchParams(location.search),[o,d]=(q.get('r')||'').split('-');if(!RT[o]?.[d])return;S.o=o;S.d=d;const s=Math.round(+q.get('s')),n=rapiNama(q.get('n'));if(s>0&&s<=90000)TNT={o,d,s,n:n||'Temen lo'}}catch{}}
