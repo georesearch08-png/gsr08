@@ -1,9 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>cek</title><pre id="o">jalan</pre><script>
-(async()=>{const A='https://kejar-absen.netlify.app/api/',o=[],w=x=>{o.push(x);document.querySelector('#o').textContent=o.join('\n')};
-const f=async(j,b)=>{const t=performance.now();try{const r=await fetch(A+j,b?{method:'POST',body:JSON.stringify(b)}:{});return r.status+' '+(await r.text()).slice(0,120)+' '+Math.round(performance.now()-t)+'ms'}catch(e){return 'gagal '+e}};
-const m=await fetch(A+'mulai',{method:'POST',body:'{}'}).then(r=>r.json()).catch(e=>({e:''+e}));w('mulai '+(m.k?'karcis '+m.k.length:JSON.stringify(m)));
-const p='cek-'+crypto.randomUUID();
-w('nama '+await f('nama',{p,n:'Cek',w:0}));w('nama kasar '+await f('nama',{p,n:'k0ntol',w:0}));
-w('skor terlalu cepat '+await f('skor',{k:m.k,p,n:'Cek',w:0,o:'bekasi',d:'scbd',s:100,j:531}));
-w('skor karcis palsu '+await f('skor',{k:(m.k||'').slice(0,-2)+'zz',p,n:'Cek',w:0,o:'bekasi',d:'scbd',s:100,j:531}));
-for(const q of['h','m','a'])w('papan '+q+' '+await f('papan?p='+q));w('selesai')})()</script>
