@@ -16,11 +16,15 @@ let TNT=null;
 function bacaTantangan(){try{const q=new URLSearchParams(location.search),[o,d]=(q.get('r')||'').split('-');if(!RT[o]?.[d])return;S.o=o;S.d=d;const s=Math.round(+q.get('s')),n=rapiNama(q.get('n'));if(s>0&&s<=90000)TNT={o,d,s,n:n||'Temen lo'}}catch{}}
 const tntIni=()=>TNT&&TNT.o===S.o&&TNT.d===S.d?TNT:null;
 const alamat=()=>UMUM?location.origin+location.pathname:'https://kejar-absen.netlify.app/';
-function pasangBagi(r){const a=$('#bagi');if(a)a.href='https://www.threads.com/intent/post?text='+encodeURIComponent(r.teks)+'&url='+encodeURIComponent(alamat()+'?'+new URLSearchParams({r:r.o0?r.o0+'-'+r.d0:rid(),s:Math.round(r.skor),...(S.nama?{n:S.nama}:{})}))}
+/* bagikan: menu bawaan HP kalau ada, kalau tidak ada buka pilihan sosmed sendiri */
+const isiBagi=r=>({t:r.teks,u:alamat()+'?'+new URLSearchParams({r:r.o0?r.o0+'-'+r.d0:rid(),s:Math.round(r.skor),...(S.nama?{n:S.nama}:{})})});
+async function bagikan(r){fx.tap();const{t,u}=isiBagi(r);if(navigator.share)try{await navigator.share({title:'Kejar Absen',text:t,url:u});return}catch(e){if(e?.name==='AbortError')return}pilihSosmed(t,u)}
+function pilihSosmed(t,u){const T=encodeURIComponent(t),U=encodeURIComponent(u),k=$('#blis');k.replaceChildren();for(const[n,h]of[['WhatsApp','https://wa.me/?text='+T+'%20'+U],['Threads','https://www.threads.com/intent/post?text='+T+'&url='+U],['X','https://x.com/intent/post?text='+T+'&url='+U],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+U],['Telegram','https://t.me/share/url?url='+U+'&text='+T]]){const a=el('a','btn2',n);a.href=h;a.target='_blank';a.rel='noopener';k.append(a)}
+ const c=el('button','btn2','Salin link');c.onclick=async()=>{try{await navigator.clipboard.writeText(t+' '+u);c.textContent='Tersalin'}catch{c.textContent='Gagal menyalin'}setTimeout(()=>c.textContent='Salin link',1600)};k.append(c);$('#sosmed').classList.add('on')}
 /* ---------------- setor skor di layar hasil ---------------- */
 function setor(r){const k=$('#pkt');if(!k)return;k.replaceChildren();k.className='';
  if(!UMUM){k.append(el('p','ket','Papan skor online ada di versi publik game ini.'));return}
- if(!S.nama){const f=el('form','fnm'),i=el('input'),b=el('button','',"Masuk papan"),p=el('p','ket','Nama panggilan aja, nanti kelihatan di papan skor.');i.maxLength=14;i.placeholder='Nama panggilan lo';i.setAttribute('aria-label','Nama panggilan');i.autocomplete='off';i.enterKeyHint='done';f.append(i,b);f.onsubmit=e=>{e.preventDefault();const n=rapiNama(i.value);if([...n].length<2){p.textContent='Isi minimal dua huruf.';p.classList.add('sl');i.focus();return}i.blur();S.nama=n;save();pasangBagi(r);setor(r)};k.append(f,p);return}
+ if(!S.nama){const f=el('form','fnm'),i=el('input'),b=el('button','',"Masuk papan"),p=el('p','ket','Nama panggilan aja, nanti kelihatan di papan skor.');i.maxLength=14;i.placeholder='Nama panggilan lo';i.setAttribute('aria-label','Nama panggilan');i.autocomplete='off';i.enterKeyHint='done';f.append(i,b);f.onsubmit=e=>{e.preventDefault();const n=rapiNama(i.value);if([...n].length<2){p.textContent='Isi minimal dua huruf.';p.classList.add('sl');i.focus();return}i.blur();S.nama=n;save();setor(r)};k.append(f,p);return}
  if(r.setor==='ok'){tampilPeringkat(k,r);return}
  if(!r.krc){k.append(el('p','ket','Papan skor lagi nggak nyambung. Skor ini kesimpen di HP lo.'));return}
  k.append(el('p','ket','Masukin skor ke papan…'));
@@ -74,6 +78,6 @@ function pasangPemain(){bacaTantangan();
  $('#fpm').onsubmit=e=>{e.preventDefault();$('#pnama').blur();simpanPemain()};$('#pbt').onclick=()=>{fx.tap();$('#pemain').classList.remove('on')};
  $('#bs').onclick=()=>{const v=$('#bv');v.muted=!v.muted;S.snd=v.muted?0:1;save();suaraPembuka();if(v.paused&&!v.ended)v.play().catch(()=>{});lukisHome()};
  $('#bl').onclick=()=>{if(!siapMain)return;if(S.snd)au();fx.tap();tutupPembuka()};
- $('#btn').onclick=()=>{fx.tap();pembuka()};$('#gb').onsubmit=e=>{e.preventDefault();masuk()};
+ $('#btn').onclick=()=>{fx.tap();pembuka()};$('#bstp').onclick=()=>{fx.tap();$('#sosmed').classList.remove('on')};$('#gb').onsubmit=e=>{e.preventDefault();masuk()};
  /* papan ketik iPhone suka meninggalkan halaman tergeser */
  document.addEventListener('focusout',e=>{if(e.target.tagName==='INPUT')setTimeout(()=>scrollTo(0,0),60)});gerbang();labelPembuka(0);chipPemain()}
