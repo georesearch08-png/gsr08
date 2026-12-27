@@ -15,7 +15,7 @@ function karcis(r,n=0){if(!UMUM)return;api('mulai',{}).then(x=>{if(x.k)r.krc=x.k
 let TNT=null;
 function bacaTantangan(){try{const q=new URLSearchParams(location.search),[o,d]=(q.get('r')||'').split('-');if(!RT[o]?.[d])return;S.o=o;S.d=d;const s=Math.round(+q.get('s')),n=rapiNama(q.get('n'));if(s>0&&s<=90000)TNT={o,d,s,n:n||'Temen lo'}}catch{}}
 const tntIni=()=>TNT&&TNT.o===S.o&&TNT.d===S.d?TNT:null;
-const alamat=()=>UMUM?location.origin+location.pathname:'https://georesearch08-png.github.io/gsr08/kejar-absen/';
+const alamat=()=>UMUM?location.origin+location.pathname:'https://kejar-absen.netlify.app/';
 function pasangBagi(r){const a=$('#bagi');if(a)a.href='https://www.threads.com/intent/post?text='+encodeURIComponent(r.teks)+'&url='+encodeURIComponent(alamat()+'?'+new URLSearchParams({r:r.o0?r.o0+'-'+r.d0:rid(),s:Math.round(r.skor),...(S.nama?{n:S.nama}:{})}))}
 /* ---------------- setor skor di layar hasil ---------------- */
 function setor(r){const k=$('#pkt');if(!k)return;k.replaceChildren();k.className='';
