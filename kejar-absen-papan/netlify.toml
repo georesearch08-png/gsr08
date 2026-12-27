@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "public"
+  command = "echo siap"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Halaman gamenya diambil dari GitHub Pages. Isinya (gambar, suara, kota) dimuat langsung dari sana lewat <base>.
+[[redirects]]
+  from = "/"
+  to = "https://georesearch08-png.github.io/gsr08/kejar-absen/"
+  status = 200
+  force = true
