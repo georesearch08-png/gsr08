@@ -268,11 +268,11 @@ function frame(t){requestAnimationFrame(frame);let ms=akhir?t-akhir:16;akhir=t;i
  if(ms<120&&!document.hidden&&!wp){lm+=ms;if(++lmN===80){if(lm/80<=23)lmB=0;else if(++lmB>=2){lmB=0;lambat()}lm=lmN=0}}}
 /* mematikan bayangan menyusun ulang semua bahan, jadi cuma dilakukan di beranda atau sebelum berangkat, jangan di tengah lari */
 function lambat(){const n=st==='home'||st==='hasil';if(byg&&n){byg=0;sun.castShadow=false}else{if(pr>.8){pr=Math.max(.8,pr-.35);ren.setPixelRatio(pr);ukur()}else if(byg)bygN=1;irit=1}}
-function gagal(s){const m=$('#msg');m.textContent=s;m.style.display='block';$('#lari').textContent='Enggak bisa jalan'}
+function gagal(s){if(tirai){tirai=0;$('#buka').classList.remove('on');$('#bv').pause()}const m=$('#msg');m.textContent=s;m.style.display='block';$('#lari').textContent='Enggak bisa jalan'}
 function boot(d){
  load();if(d&&d.S&&(d.S.rev|0)>=(S.rev|0))S={...S,...d.S};if(!S.rek)S.rek={};if(!RT[S.o])S.o='bekasi';if(!OFFICE[S.d])S.d='scbd';if(!WHO[S.who])S.who=0;pasangPemain();
  if(!window.THREE)return gagal('Gambar 3D-nya belum kemuat. Cek internet, lalu muat ulang halaman.');
- try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch{return gagal('Browser ini enggak bisa nampilin 3D.')}
+ try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch{return gagal('Browser ini nggak bisa nampilin 3D. Coba buka link-nya di Chrome atau Safari.')}
  pr=Math.min(devicePixelRatio||1,1.9);ren.setPixelRatio(pr);ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.12;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
  scn=new THREE.Scene;scn.matrixAutoUpdate=false;cam=new THREE.PerspectiveCamera(64,.5,.2,1700);hemi=new THREE.HemisphereLight('#fff','#a59683',.7);sun=new THREE.DirectionalLight(col('#ffe9cb'),1);sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;sun.shadow.normalBias=.05;sun.shadow.camera.near=4;sun.shadow.camera.far=150;dome=new THREE.Mesh(kubah(),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,fog:false,depthWrite:false,toneMapped:false}));dome.renderOrder=-70;dome.frustumCulled=false;scn.add(dome);scn.fog=new THREE.Fog('#ccc',50,900);scn.add(hemi,sun,sun.target);
  const cg=new THREE.CircleGeometry(1,18);cg.rotateX(-Math.PI/2);bay=new THREE.InstancedMesh(cg,new THREE.MeshBasicMaterial({map:tx(kvs(64,64,x=>{const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(0,0,0,.62)');g.addColorStop(.45,'rgba(0,0,0,.36)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}),0),transparent:true,depthWrite:false,fog:false,toneMapped:false}),90);bay.frustumCulled=false;milik.push(bay);
