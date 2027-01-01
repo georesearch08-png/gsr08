@@ -14,7 +14,7 @@ const FS=[{n:'kacabiru',bw:1.6,c:8,fh:3.7,f:6,m:.05},{n:'kacagelap',bw:1.5,c:8,f
 const tAtap=()=>tg('t-atap');
 /* ---------------- langit pagi Jakarta ---------------- */
 let CUBE=null;
-const tLangit=(j='cerah')=>tg('l-'+j,{jepit:1,an:4});
+const tLangit=(j='cerah')=>tg('l-'+(j==='terik'||j==='pagi'?'biru':j==='hujan'||j==='badai'?'mendung':j),{jepit:1,an:4});
 function cube(){if(CUBE)return CUBE;const sisi=()=>kvs(128,128,x=>{const g=x.createLinearGradient(0,0,0,68);g.addColorStop(0,'#86afce');g.addColorStop(.6,'#c4d6dc');g.addColorStop(1,'#eee7d6');x.fillStyle=g;x.fillRect(0,0,128,68);x.fillStyle='#77787a';x.fillRect(0,68,128,60);for(let i=0;i<13;i++){const h=bx(6,40),w=bx(7,17),v=bx(105,170)|0;x.fillStyle=`rgba(${v},${v+8},${v+14},.85)`;x.fillRect(bx(-5,125),70-h,w,h)}x.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<5;i++){x.beginPath();x.ellipse(bx(0,128),bx(6,34),bx(14,30),bx(3,8),0,0,7);x.fill()}});
  const at=kvs(128,128,x=>{x.fillStyle='#6f9dc4';x.fillRect(0,0,128,128);x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<9;i++){x.beginPath();x.ellipse(bx(0,128),bx(0,128),bx(12,34),bx(6,16),1,0,7);x.fill()}}),bw=kvs(16,16,x=>{x.fillStyle='#6c6c6a';x.fillRect(0,0,16,16)});
  CUBE=new THREE.CubeTexture([sisi(),sisi(),at,bw,sisi(),sisi()]);CUBE.encoding=THREE.sRGBEncoding;CUBE.needsUpdate=true;return CUBE}

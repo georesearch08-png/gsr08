@@ -2,7 +2,7 @@
 /* Peta rute: bentuk jalur KRL, MRT, LRT dan TransJakarta yang sebenarnya, satuan 10 m.
    rute[i] = [kira-kira?, km, x, z, x, z, ...]. Garis putus-putus = lintasan perkiraan. */
 let PT=null;
-const muatPeta=()=>fetch('peta.json').then(r=>r.ok?r.json():null).then(d=>{PT=d}).catch(()=>{});
+const muatPeta=()=>fetch('peta.json?v=de026087').then(r=>r.ok?r.json():null).then(d=>{PT=d}).catch(()=>{});
 const ruteP=(id,i)=>PT?.rute[PT.jalan[id]?.[i]];
 function petaKm(id,i){if(!PT)return '';const L=PT.jalan[id]||[],k=i==null?L.slice(0,-1).reduce((a,j)=>a+PT.rute[j][1],0):ruteP(id,i)?.[1]||0;return k.toFixed(k<10?1:0).replace('.',',')}
 function ukurPeta(c){const r=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(w&&(c.width!==Math.round(w*r)||c.height!==Math.round(h*r))){c.width=Math.round(w*r);c.height=Math.round(h*r)}}

@@ -16,18 +16,22 @@ function darurat(k){if(DRG[k])return DRG[k];const L0=LOD;LOD=.8;const b=new Bd,A
 function kirim(k,x,z,v){const D=darurat(k),e=barang('cone',x,z,0);e.o.m.forEach((m,i)=>{m.visible=!!D.A[i]&&!!D.A[i][0].attributes.position;if(m.visible){m.geometry=D.A[i][0];m.material=D.A[i][1]}});e.t='drt';e.drt=k;e.v=v;e.hw=D.hw;e.hl=D.hl;e.done=1;e.rot=0;e.gy=0;return e}
 /* sirene: ambulans naik turun, pemadam dua nada, pejabat tet tot wut wut */
 let srT=0,srN=0;
-function sirene(j,dz,dt){const c=Math.sin(T*22)>0;LPA().color.setScalar(c?1.25:.22);LPB().color.setScalar(c?.22:1.25);if((srT-=dt)>0)return;const k=cl(1.05-(Math.abs(dz)-5)/75,.12,1),p=dz<0?.94:1.03,at=AC?AC.currentTime:0;srN++;
- if(j==='ambulans'){tone(610*p,.38,'sawtooth',.13*k,1300*p);tone(1300*p,.38,'sawtooth',.12*k,620*p,at+.37);srT=.74}
- else if(j==='damkar'){tone(392*p,.5,'sawtooth',.16*k,392*p);tone(196*p,.5,'square',.06*k);tone(523*p,.5,'sawtooth',.16*k,523*p,at+.43);tone(262*p,.5,'square',.06*k,0,at+.43);if(srN%2)tone(1760,.16,'triangle',.1*k);srT=.86}
- else{tone(932*p,.12,'square',.13*k);tone(659*p,.14,'square',.14*k,0,at+.16);for(const i of [0,1])tone(380*p,.19,'sawtooth',.17*k,1350*p,at+.38+i*.23);srT=1.02;if(dz<34&&dz>-26)pop(srN%2?'Tet tot!':'Wut wut!',srN%2?'#ff6a5c':'#7db4ff',2.6,25)}}
+/* nada yang ditahan sampai hampir habis, biar sirenenya bertenaga */
+function nadaS(f,d,ty,v,f2,at,o){if(!AC||!S.snd)return;const t=at||AC.currentTime,q=AC.createOscillator(),g=AC.createGain(),l=AC.createBiquadFilter();q.type=ty;l.type='lowpass';l.frequency.value=3400;q.frequency.setValueAtTime(f,t);if(f2)q.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d*.82);g.gain.linearRampToValueAtTime(0,t+d);q.connect(l);l.connect(g);g.connect(o||FG);q.start(t);q.stop(t+d+.02)}
+function sirene(j,dz,dt,px=0){const c=Math.sin(T*22)>0;LPA().color.setScalar(c?1.25:.22);LPB().color.setScalar(c?.22:1.25);if((srT-=dt)>0)return;const jk=cl(1.3/(1+Math.abs(dz)/12),.1,1.15),k=jk*1.5,p=lerp(.91,1.07,halus((dz+9)/18)),at=AC?AC.currentTime:0,o=sisiB(cl(px*.32,-.8,.8)*Math.min(1,jk));srN++;kalahSirene(Math.min(1,jk));
+ if(j==='ambulans'){nadaS(610*p,.38,'sawtooth',.13*k,1300*p,0,o);nadaS(1300*p,.38,'sawtooth',.12*k,620*p,at+.37,o);srT=.74}
+ else if(j==='damkar'){nadaS(392*p,.5,'sawtooth',.16*k,392*p,0,o);tone(196*p,.5,'square',.06*k);nadaS(523*p,.5,'sawtooth',.16*k,523*p,at+.43,o);tone(262*p,.5,'square',.06*k,0,at+.43);if(srN%2)tone(1760,.16,'triangle',.1*k);srT=.86}
+ else{tone(932*p,.12,'square',.13*k,0,0,o);tone(659*p,.14,'square',.14*k,0,at+.16,o);for(const i of [0,1])nadaS(380*p,.19,'sawtooth',.17*k,1350*p,at+.38+i*.23,o);srT=1.02;if(dz<34&&dz>-26)pop(srN%2?'Tet tot!':'Wut wut!',srN%2?'#ff6a5c':'#7db4ff',2.6,25)}}
 const RMB={ambulans:['ambulans'],damkar:['damkar'],pejabat:['patwal','patwal','sedan','suv','suv']},JRK={ambulans:0,damkar:0,pejabat:7.4};
 const minta=(j,n,mk)=>({c:'jalan',n,get len(){return run.c==='bus'?112:76},s:j,
  mulai(t){const bus=run.c==='bus';t.sd=Math.abs(P.x)>.3?Math.sign(P.x):R()<.5?-1:1;t.x=t.sd*(bus?2.2:1.5);t.k=t.k;t.E=[];t.p={x:t.x,z:P.z,n:bus?9:8,d:bus?5.2:4.4,t:T,l:99,s:bus?1.7:1.35,b:1};run.pn.push(t.p);srT=0;srN=0;awas(n+' Ke '+(t.sd>0?'kiri!':'kanan!'));awT=3},
- up(t,dt){const bus=run.c==='bus',R_=RMB[j];t.p.z=Math.floor(P.z/t.p.d)*t.p.d+t.p.d;const dk=t.E[0]?t.E.reduce((m,e)=>Math.abs(e.z-P.z)<Math.abs(m)?e.z-P.z:m,99):58-t.t*16;sirene(j,dk,dt);
+ up(t,dt){const bus=run.c==='bus',R_=RMB[j];t.p.z=Math.floor(P.z/t.p.d)*t.p.d+t.p.d;const dk=t.E[0]?t.E.reduce((m,e)=>Math.abs(e.z-P.z)<Math.abs(m)?e.z-P.z:m,99):58-t.t*16;sirene(j,dk,dt,t.x-P.x);
   if(!t.ada&&t.t>1.75){t.ada=1;const v=run.V+(bus?17:14);let z=P.z+(bus?25:17);R_.forEach((k,i)=>{t.E.push(kirim(k,t.x+(k==='patwal'?(i?.55:-.55):0),z,v));z+=k==='patwal'?(i?6:.4):JRK[j]})}
   for(const e of t.E){for(const q of E)if(q!==e&&!q.drt&&!q.minggir&&!q.hit&&q.t!=='kopi'&&Math.abs(q.x-e.x)<e.hw+(q.hw||.4)+.3&&e.z-q.z>-1&&e.z-q.z<16){q.minggir=1;q.done=1;q.vx=(q.x>=e.x?1:-1)*rnd(6,9);q.vy=0}
    if(!t.kena&&Math.abs(e.x-P.x)<e.hw+run.M.hw-.12&&Math.abs(e.z-P.z)<e.hl+run.M.hl-.2){t.kena=1;t.gagal=1;run.nabrak++;run.kombo=0;run.skor=Math.max(0,run.skor-300);P.stun=.55;P.v*=.4;P.kebal=1.4;P.tx=cl(-t.sd*(bus?1.6:1.4),-run.M.b,run.M.b);fx.hit();goyang=RM?0:.3;try{navigator.vibrate?.([50,50,50])}catch{}pop(mk+' -300','#ff8a7d',2.2,26)}}
   if(t.ada&&t.E.every(e=>e.z<P.z-(bus?16:11))){if(!t.usai){t.usai=1;run.pn=run.pn.filter(p=>p!==t.p)}}else if(!t.ada||!t.usai)return 0;
+  /* nebeng: jalan di belakangnya kosong, buntutin biar ikut kencang */
+  if(diJalan()&&t.usai&&!t.gagal){const e=t.E.reduce((m,e)=>e.z>m.z?e:m);t.nbT=(t.nbT||0)+dt;const lm=t.nbT<4.6;for(const q of t.E)q.v=lm?run.V*1.3+1.5:run.V+(bus?17:14);if(lm&&Math.abs(P.x-e.x)<(bus?1.5:1.2)&&P.z-e.z<46){if(!t.nbg){t.nbg=1;run.skor+=300;pop('Nebeng! +300','#8ff0b4',3,29);setTimeout(()=>omong('nebeng',null,0),150)}run.gas=Math.max(run.gas||0,.35);run.skor+=Math.round(dt*120)}}
   return t.E.every(e=>e.z<P.z-46)?1:0}});
 TG.ambulans=minta('ambulans','Ambulans!','Jangan halangin ambulans!');
 TG.damkar=minta('damkar','Pemadam lewat!','Pemadam kehalang!');

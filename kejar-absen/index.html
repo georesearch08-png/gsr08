@@ -63,28 +63,29 @@ claude-share{--claude-background:#fff;--claude-color:#10323c;--claude-height:46p
 .jalur b{color:#fff;font-size:13px;font-weight:800;border-radius:7px;padding:3px 7px;line-height:1.3}
 .jalur em{font-style:normal;font-size:14px;font-weight:700;margin-left:10px;white-space:nowrap}
 /* main */
+#vin{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,11,15,.38),rgba(6,11,15,0) 20%),radial-gradient(ellipse 78% 70% at 50% 54%,rgba(6,10,14,0) 62%,rgba(6,10,14,.36) 100%)}
 #hud .r1{display:flex;justify-content:space-between;align-items:flex-start;padding:12px 12px 0;pointer-events:none}
-#hud .skor{width:108px;color:#fff;font-size:27px;line-height:1.1;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+#hud .skor{width:108px;color:#fff;font-size:26px;line-height:1.1;-webkit-text-stroke:4px rgba(10,16,20,.85);paint-order:stroke fill;font-variant-numeric:tabular-nums}
 @media(max-width:400px){#hud .skor.pj{font-size:22px}}
 #hud .kmb{font-size:20px;color:var(--sun);height:26px}
-#hud .tm{background:var(--ink);color:#fff;border-radius:16px;padding:6px 14px 7px;text-align:center;font-size:13px;line-height:1.2;min-width:112px}
+#hud .tm{background:rgba(10,16,20,.62);color:#fff;border-radius:12px;padding:5px 14px 6px;text-align:center;font-size:12px;line-height:1.2;min-width:112px}
 #hud .tm b small{font-size:16px}
 #gwt{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 46%,rgba(220,28,20,.62))}
 #awas{position:absolute;left:0;right:0;top:142px;text-align:center;pointer-events:none;opacity:0;transform:scale(.6)}
-#awas span{display:inline-block;max-width:92%;background:#ffc526;color:#10323c;border:4px solid #10323c;border-radius:13px;padding:7px 14px 9px;font:400 20px/1.15 "Bowlby One","Plus Jakarta Sans",sans-serif}
+#awas span{display:inline-block;max-width:92%;background:rgba(255,197,38,.95);color:#14262d;border-radius:11px;padding:7px 15px 9px;box-shadow:0 3px 14px rgba(0,0,0,.35);font:400 19px/1.15 "Bowlby One","Plus Jakarta Sans",sans-serif}
 #awas i{display:block;height:0}
 #awas.hj span{background:#35e07d}
 #awas.on{opacity:1;transform:none;animation:awas .34s cubic-bezier(.2,1.7,.4,1)}
 @keyframes awas{from{opacity:0;transform:scale(.4)}}
-#toast{position:absolute;left:50%;top:212px;transform:translate(-50%,-12px);max-width:86%;background:#14282f;color:#ffb02e;border-radius:9px;padding:8px 14px;font-weight:800;font-size:16px;line-height:1.25;text-align:center;opacity:0;transition:.2s;pointer-events:none}
+#toast{position:absolute;left:50%;top:212px;transform:translate(-50%,-12px);max-width:86%;background:rgba(10,16,20,.72);color:#ffc04d;border-radius:9px;padding:8px 14px;font-weight:800;font-size:16px;line-height:1.25;text-align:center;opacity:0;transition:.2s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #hud .tm span{display:block;max-width:122px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hud .tm b{display:block;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums}
-#hud .tm.gawat{background:var(--red)}
+#hud .tm.dt b{font-size:24px;line-height:1.4}#hud .r1>*,#hud .str{transition:opacity .35s}#hud.usai .r1>*,#hud.usai .str{opacity:0}#hud .tm.gawat{background:var(--red)}
 #hud .kn{width:108px;display:flex;justify-content:flex-end}#hud .kn button{pointer-events:auto}
-#hud .str{position:relative;display:flex;height:20px;margin:10px 16px 0;border-radius:7px;box-shadow:0 0 0 3px #fff;background:#fff;gap:3px;pointer-events:none}
-#hud .str i{flex:1;border-radius:5px;color:#fff;font:800 13px/20px "Plus Jakarta Sans",sans-serif;text-align:center}
-#hud .str s{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--sun);border:5px solid var(--ink);box-shadow:0 0 0 3px #fff}
+#hud .str{position:relative;display:flex;height:19px;margin:10px 16px 0;border-radius:6px;box-shadow:0 0 0 2px rgba(10,16,20,.5);background:rgba(10,16,20,.5);gap:2px;pointer-events:none}
+#hud .str i{flex:1;border-radius:5px;color:#fff;font:800 13px/19px "Plus Jakarta Sans",sans-serif;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#hud .str s{position:absolute;top:100%;width:17px;height:17px;margin:-3px 0 0 -8.5px;border-radius:50%;background:var(--sun);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.55)}#hud .ico{background:rgba(10,16,20,.55);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}#hud .ico svg{stroke:#fff}
 /* pilih jalur: dua kartu seperti papan stasiun */
 #pil{position:absolute;left:10px;right:10px;top:200px;display:none;gap:8px;pointer-events:none}
 #pil.on{display:flex;animation:awas .3s cubic-bezier(.2,1.6,.4,1)}
@@ -98,10 +99,10 @@ claude-share{--claude-background:#fff;--claude-color:#10323c;--claude-height:46p
 #pil .ok{background:#137a42;border-color:#8ff0b4}#pil .no{background:#b01c1c;border-color:#ffb3ab}
 #pil.on~#toast{top:312px}
 /* geseran: kursor yang ngikutin jempol */
-#geser{--x:0;position:absolute;left:50%;bottom:36px;width:min(64%,270px);height:22px;margin-left:calc(min(64%,270px)/-2);border-radius:11px;background:rgba(16,50,60,.62);border:3px solid rgba(255,255,255,.92);opacity:0;transition:opacity .2s;pointer-events:none}
+#geser{--x:0;position:absolute;left:50%;bottom:36px;width:min(64%,270px);height:22px;margin-left:calc(min(64%,270px)/-2);border-radius:11px;background:rgba(10,16,20,.45);border:2px solid rgba(255,255,255,.55);opacity:0;transition:opacity .2s;pointer-events:none}
 #geser.on{opacity:1}
 #geser i{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:rgba(255,255,255,.75)}#geser i:first-child{left:7px}#geser i:nth-child(2){right:7px}
-#geser b{position:absolute;top:50%;left:calc(50% + var(--x)*(50% - 26px));width:58px;height:42px;margin:-21px 0 0 -29px;border-radius:15px;background:var(--sun);border:4px solid var(--ink);display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+#geser b{position:absolute;top:50%;left:calc(50% + var(--x)*(50% - 26px));width:58px;height:42px;margin:-21px 0 0 -29px;border-radius:15px;background:var(--sun);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.45)}
 #geser.pg b{background:#fff}
 #geser svg{width:30px;height:24px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #wipe.ns b{margin-top:60px;font-size:27px;padding:7px 18px}#wipe.ns p{font-size:41px}
@@ -109,6 +110,7 @@ claude-share{--claude-background:#fff;--claude-color:#10323c;--claude-height:46p
 #hint{position:absolute;left:0;right:0;bottom:104px;text-align:center;pointer-events:none;display:none}
 #hint span{display:inline-block;background:#fff;border-radius:14px;padding:9px 16px;font-weight:800;font-size:18px}
 #hint svg{display:block;width:70px;height:70px;margin:0 auto 8px;animation:gsr 1.5s ease-in-out infinite}
+#hint.naik svg{animation-name:usap}#hint.turun svg{animation-name:usapT}@keyframes usapT{0%{transform:translateY(-46px);opacity:0}25%{opacity:1}65%{transform:translateY(34px);opacity:1}100%{transform:translateY(34px);opacity:0}}@keyframes usap{0%{transform:translateY(34px);opacity:0}25%{opacity:1}65%{transform:translateY(-46px);opacity:1}100%{transform:translateY(-46px);opacity:0}}
 @keyframes gsr{0%,100%{transform:translateX(-62px)}50%{transform:translateX(62px)}}
 .pop{position:absolute;left:0;top:0;color:#fff;font-size:24px;line-height:1;white-space:nowrap;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;pointer-events:none;will-change:transform,opacity}
 #wipe{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;will-change:transform}
@@ -167,6 +169,7 @@ a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 #gb{display:none;margin-top:auto;position:relative;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 18px}#buka.gb #gb{display:block}#buka.gb .bbw{display:none}#buka.gb video{object-position:50% 0}#gt{font-size:21px;line-height:1.18;margin-bottom:12px}#gt[hidden],#gnm[hidden],#bs[hidden]{display:none}#gb label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}#gn{width:100%;height:52px;margin-bottom:6px}#gb .ket{margin-bottom:12px}
 .bbw{margin-top:auto;padding:0 12px 12px;position:relative}#bm{height:8px;border-radius:4px;background:rgba(255,255,255,.65);overflow:hidden;margin-bottom:7px}#bm i{display:block;height:100%;width:0;background:var(--sun)}
 @media(max-width:380px){.hsl .an{font-size:47px}.cap{font-size:17px;right:12px}}
+@media(max-height:730px){.plat span{display:none}.plat{padding:6px 16px 7px}}
 @media(max-height:700px){#pil div{padding:5px 6px 6px}#pil b{font-size:16px;margin-top:2px}#pil small{display:none}#pil.on~#toast{top:280px}}
 @media(max-height:640px){.btn{min-height:54px;font-size:23px}.kain{padding:9px 10px 22px}.kain h1{font-size:33px}.bawah{padding-top:11px}.jalur{margin:9px 0 8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -174,12 +177,12 @@ a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 </head>
 <body>
 <main id="stage">
-<canvas id="cv" aria-label="Layar game"></canvas>
+<canvas id="cv" aria-label="Layar game"></canvas><div id="vin"></div>
 <section class="lay on" id="home">
  <div class="atas"><button id="pmn" aria-label="Pemain"></button><button class="ico" id="bpp" aria-label="Papan skor"><svg viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4.500c0 3 1.500 4.500 3.700 4.700M16 6h3.500c0 3-1.500 4.500-3.700 4.700M12 14v3M8 20h8M9.500 20c0-2 1-3 2.500-3s2.500 1 2.500 3"/></svg></button><button class="ico" id="bsnd" aria-label="Suara"></button></div>
  <div class="kain"><h1 class="big">Kejar Absen</h1></div>
  <div class="orang"><button class="ico" id="wl" aria-label="Orang sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="plat"><b id="wn"></b><span id="wt"></span></div><button class="ico" id="wr" aria-label="Orang berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
- <div class="bawah"><div class="baris"><span>Rumah</span><div class="pil" id="po"></div></div><div class="baris"><span>Kantor</span><div class="pil" id="pd"></div></div><div class="jalur" id="jl"></div><div id="muat"><i></i></div><button class="btn" id="lari" disabled>Memuat</button><div class="krd"><button id="bkr">Kota dari OpenStreetMap. <u>Kredit</u></button><button id="btn"><u>Video pembuka</u></button></div></div>
+ <div class="bawah"><div id="brt"><div class="baris"><span>Rumah</span><div class="pil" id="po"></div></div><div class="baris"><span>Kantor</span><div class="pil" id="pd"></div></div></div><div class="jalur" id="jl"></div><div id="muat"><i></i></div><button class="btn" id="lari" disabled>Memuat</button><div class="krd"><button id="bkr">Kota dari OpenStreetMap. <u>Kredit</u></button><button id="btn"><u>Video pembuka</u></button></div></div>
 </section>
 <section class="lay" id="hud"><div class="r1"><div><div class="skor big" id="sk">0</div><div class="kmb skor big" id="km"></div></div><div class="tm" id="tm"><span id="tl">Absen 09.00</span><b class="big" id="tv">08.00</b></div><div class="kn"><button class="ico" id="bj" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8.500 5v14M15.500 5v14"/></svg></button></div></div><div class="str" id="sr"></div></section>
 <div id="lok"></div><div id="osm">© OpenStreetMap contributors</div>
@@ -207,22 +210,31 @@ a.btn2{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 <section class="lay" id="buka"><video id="bv" playsinline preload="none" poster="pembuka.jpg"></video><form id="gb"><p class="big" id="gt" hidden></p><div id="gnm"><label for="gn">Nama lo buat papan skor</label><input id="gn" maxlength="14" placeholder="Nama panggilan" autocomplete="off" enterkeyhint="go"><p class="ket" id="gk">Nama panggilan aja. Boleh dikosongin.</p></div><button class="btn">Mulai</button></form><div class="bbw"><div id="bm"><i></i></div><div class="bbr"><button id="bs" aria-label="Nyalakan suara">Suara</button><button class="btn" id="bl" disabled>Memuat 0%</button></div></div></section>
 <div id="msg"></div>
 </main>
-<script src="data.js?v=a86611f0"></script>
+<script src="data.js?v=bdea830d"></script>
+<script src="musik.js?v=f6631825"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script src="orang.js?v=d1d6f3e9"></script>
-<script src="tekstur.js?v=ab27cb4d"></script>
-<script src="dunia.js?v=bd02c3d2"></script>
-<script src="kota.js?v=95df44e7"></script>
-<script src="macet.js?v=63c94947"></script>
-<script src="latar.js?v=d6ae7db9"></script>
-<script src="nyata.js?v=9dccf5ff"></script>
-<script src="peta.js?v=80f9238f"></script>
+<script src="orang.js?v=fb44724a"></script>
+<script src="tekstur.js?v=a5d01a95"></script>
+<script src="dunia.js?v=23629497"></script>
+<script src="kota.js?v=5f3e65ef"></script>
+<script src="macet.js?v=dba0513e"></script>
+<script src="latar.js?v=42653f63"></script>
+<script src="nyata.js?v=5fd0febb"></script>
+<script src="hd.js?v=de5636e0"></script>
+<script src="foto.js?v=9f71fc21"></script>
+<script src="peta.js?v=0187ad94"></script>
 <script src="ruko.js?v=4cb36337"></script>
-<script src="tantangan.js?v=ba4bd33f"></script>
-<script src="pilih.js?v=9ce6c893"></script>
-<script src="darurat.js?v=22316b9b"></script>
-<script src="sambung.js?v=34e0d53a"></script>
-<script src="pemain.js?v=ae1293ca"></script>
-<script src="main.js?v=66c2f0ff"></script>
+<script src="tantangan.js?v=21fe8a63"></script>
+<script src="kain.js?v=32c1b407"></script>
+<script src="pilih.js?v=e4eba943"></script>
+<script src="darurat.js?v=64ccdeff"></script>
+<script src="sambung.js?v=213013e7"></script>
+<script src="pemain.js?v=3124144e"></script>
+<script src="gerak.js?v=22801027"></script>
+<script src="jalan.js?v=a11c6232"></script>
+<script src="hujan.js?v=e524a7a6"></script>
+<script src="subuh.js?v=ad74dbcf"></script>
+<script src="level.js?v=17723720"></script>
+<script src="main.js?v=fbe5e781"></script>
 </body>
 </html>

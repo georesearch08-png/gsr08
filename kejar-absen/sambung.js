@@ -3,7 +3,7 @@
    Semua babak dirakit di awal, lalu disusun berderet: ujung babak satu menempel ke awal babak berikutnya.
    Pintunya digambar seperti jendela: isi babak depan dulu, baru babak tempat kamera berada.
    Tiap babak punya grup sendiri (c.G) dengan koordinat lurus sendiri; P, E, dn, mb, JL selalu milik babak aktif. */
-const BDG=['si','s','k','tuju','c','M','lv','tt','bip','umum','desak','jual','tap','lalu','rit','sisa0','pr','lgt','tema','Lz','V','pil','hujan','hjn','mct','bum','tg','pn','ev','rem','gl','glt','basah','cin','gagal','lok','lok_','ar','hi0','si0','tm','ant','nb','turun','dw'];
+const BDG=['si','s','k','tuju','c','M','lv','tt','bip','umum','desak','jual','tap','lalu','rit','sisa0','pr','lgt','tema','Lz','V','pil','hujan','hjn','drs','tdh','tny','airY','kbt','drn','mct','bum','tg','pn','ev','rem','gl','glt','basah','cin','gagal','lok','lok_','ar','hi0','si0','tm','ant','nb','turun','dw','lb','jbl','gtg','ol','bf'];
 let AKT=null,CT=[];
 function simpanC(c){for(const f of BDG)c.r[f]=run[f];c.E=E;c.dn=dn;c.mb=mb;c.JL=JL}
 function pakaiC(c){for(const f of BDG)run[f]=c.r[f];E=c.E;dn=c.dn;mb=c.mb;JL=c.JL;AKT=c}
@@ -51,7 +51,7 @@ function ujungRata(g,k,tuju,L){const e=k==='tj'?gerbangHalte(g,tuju,L):k==='jak'
 const jedaS=()=>new Promise(r=>setTimeout(r,0));
 async function siapkanSemua(r,lapor){const ks=[...new Set(r.sg.map((_,i)=>adegan(r,i)).filter(Boolean))],bt=ms=>new Promise(q=>setTimeout(q,ms));let n=0;await Promise.race([Promise.all(ks.map(k=>ambilKota(k).then(()=>lapor(.3*++n/ks.length)))),bt(9000)]);
  for(const c of CT)buangC(c);CT=[];if(AKT)buangC(AKT);AKT=null;dn=mb=null;E=[];run=r;if(bygN&&byg){byg=bygN=0;sun.castShadow=false}await jedaS();
- for(let i=0;i<r.sg.length;i++){const c=rakit(i);CT.push(c);if(i)susunDeret(CT[i-1],c);else{ikut();gambarT();gambarKursor()}await jedaS();hangatkan(c);lapor(.3+.7*(i+1)/r.sg.length);await jedaS()}
+ for(let i=0;i<r.sg.length;i++){const c=rakit(i);CT.push(c);if(i)susunDeret(CT[i-1],c);else{ikut();gambarT();gambarKursor();if(musimHujan())hangatHujan()}await jedaS();hangatkan(c);lapor(.3+.7*(i+1)/r.sg.length);await jedaS()}
  sisihkan()}
 /* gambar sekali supaya bentuk dan bahannya sudah masuk ke kartu grafis sebelum dilewati */
 function hangatkan(c){const z=(c.msk?.z||0)+4;W(0,z,c.JL);_c.set(WX,2.6,WZ).applyMatrix4(c.G.matrix);W(0,z-12,c.JL);_l.set(WX,1.4,WZ).applyMatrix4(c.G.matrix);cam.position.copy(_c);cam.lookAt(_l);cam.updateProjectionMatrix();cam.updateMatrixWorld();dome.position.copy(cam.position);for(const q of CT)tampakC(q,q===c?1:0);pakaiSk(c.sk,c,0);const v=[];c.G.traverse(o=>{if(!o.visible){v.push(o);o.visible=true}});ren.autoClear=true;ren.render(scn,cam);for(const o of v)o.visible=false;tampakC(c,0)}
@@ -62,7 +62,7 @@ const geserKam=(t=1)=>{KO={c:cam.position.clone(),l:lamaL.clone(),t:0,T:t,b:1}};
 function sambung(){const a=AKT,b=a.next;if(!b)return;hint(0);tutupT();if(run.s.j==='nk')run.skor+=200;else if(run.s.j==='st'){const ny=run.pil?.nyasar;run.skor+=150;if(ny||!b.kend)pop(ny?'Putar balik! +'+NYASAR+' menit':pick(['Dapat! +150','Masuk! +150','Sip! +150']),ny?'#ff8a7d':'#8ff0b4',2,27);if(ny)run.telat+=NYASAR;else fx.good()}
  const lebih=a.kel.z-P.z,x=P.x,tx=P.tx,v=P.v,ng=P.ngebut;geserKam(.95);simpanC(a);pakaiC(b);run.par+=b.par;Object.assign(P,{x,tx,z:b.msk.z-lebih,v,y:0,vy:0,rot:0,ngebut:ng,kebal:.5,stun:0});ikut();b.lwt=0;mulaiBabak(b);if(b.next)b.next.siap=0}
 /* tampilan dan suara begitu pemain masuk babak */
-function mulaiBabak(c){run.tt=0;$('#lok').textContent=run.lok||'';$('#osm').style.display=run.lok_?'block':'none';mSong={krl:'krl',mrt:'mrt',lrt:'lrt',tj:'tj',jak:'van',akt:'van',absen:'tj'}[run.k];
+function mulaiBabak(c){run.tt=0;$('#lok').textContent=run.lok||'';$('#osm').style.display=run.lok_?'block':'none';mSong=laguKini();run.bt=null;run.gas=0;run.gs=0;
  if(c.kend){/* mulai jalan kaki, kendaraannya sudah nunggu di depan */run.c='kaki';run.M=MD.kaki;run.nb={x:0,z:0,v:0,ph:0,t:0,j:0};if(mb.org)mb.org.g.visible=false;me.g.visible=true;st='kejar'}
  else{run.c=c.r.c;run.M=MD[run.c];me.g.visible=true;st='lari';if(run.c==='kabin'){fx.doors();if(run.k==='krl')fx.horn();else tone(180,.9,'sine',.1,520)}else fx.doors()}hudUp(1)}
 /* mengejar lalu loncat masuk lewat kaca belakang */
@@ -73,7 +73,7 @@ function kejarUp(dt){const n=run.nb,M=MD[AKT.kend],bus=AKT.kend==='bus',blk=M.hl
  else{n.v+=dt*6;n.z-=n.v*dt;n.l=Math.min(1,n.l+dt/.6);const u=n.l;P.z=lerp(n.z0,n.z+mb.z,u);P.x=lerp(n.x0,0,halus(u*1.3));P.tx=P.x;P.y=lerp(0,mb.y+.02-y0,u)+(bus?1.0:1.12)*4*u*(1-u);P.jungkir=-1.34*halus(u*1.9);if(u>.86)me.g.visible=false;P.ph+=dt*9;
   if(u>=1)naikDapat()}
  gerakE(dt);hudUp()}
-function naikDapat(){const n=run.nb;geserKam(1.25);run.c=AKT.kend;run.M=MD[run.c];Object.assign(P,{x:0,tx:0,z:n.z,v:Math.max(n.v,7),y:0,vy:0,jungkir:0,lean:0,kebal:.6,ph:0});run.nb=null;me.g.visible=false;if(mb.org)mb.org.g.visible=true;st='lari';run.tt=0;fx.doors();fx.good();pop('Naik! +150','#8ff0b4',2.2,30);if((S.main|0)<2&&!run.hintK){run.hintK=1}}
+function naikDapat(){const n=run.nb;geserKam(1.25);run.c=AKT.kend;run.M=MD[run.c];Object.assign(P,{x:0,tx:0,z:n.z,v:Math.max(n.v,7),y:0,vy:0,jungkir:0,lean:0,kebal:.6,ph:0});run.nb=null;me.g.visible=false;if(mb.org)mb.org.g.visible=true;st='lari';run.tt=0;fx.doors();fx.good();pop('Naik! +150','#8ff0b4',2.2,30);if((S.main|0)<2&&!run.hintK){run.hintK=1}if(diJalan()&&!S.pbt){hintAtas(1,'Sentak ke samping buat banting setir');$('#hint').classList.remove('naik');setTimeout(()=>{if(hintU&&run.M.kend)hintAtas(0)},4200)}}
 /* turun sambil jalan: loncat dari pintu kiri, kendaraannya minggir ke kanan dan ngerem */
 function mulaiTurun(){const M=run.M,bus=run.c==='bus';tutupT();geserKam(1.15);run.skor+=200;run.nb={x:P.x,z:P.z,v:P.v,ph:9,t:0,x0:P.x};run.turun=1;for(let i=E.length-1;i>=0;i--)if(E[i].z<P.z+6){lepasin(E[i]);E.splice(i,1)}run.ant=[];run.pn=[];run.c='kaki';run.M=MD.kaki;if(mb.org)mb.org.g.visible=false;me.g.visible=true;Object.assign(P,{x:P.x-M.hw-.4,z:P.z-(bus?.6:.4),y:bus?.75:.5,vy:4.9,v:cl(P.v*.62,9.5,14),kebal:1,kdp:0,stun:0,ngebut:0,lean:0,rot:0});P.tx=P.x-(bus?1.5:.9);st='turun';hiss(.6,.3,1500);fx.whoosh();pop(run.k==='tj'?'Turun!':'Kiri, Bang!','#ffc526',3.3,30)}
 function nbUp(dt){const n=run.nb;if(!n||n.ph!==9)return;n.t+=dt;n.v*=Math.exp(-dt*3.3);n.z-=n.v*dt;n.x=lerp(n.x0,Math.min(n.x0+2.6,AKT.kend==='bus'?3.5:2.7),halus(n.t/1.1))}
@@ -110,4 +110,4 @@ function bersihLuar(X,Y,W2,H2,w,h){ren.setScissorTest(true);for(const[x,y,p,q]of
 function tandaV(c){const t=c===AKT?dn.tanda:c.dn?.tanda;if(!t)return;kamL(c);for(const q of t)q.visible=q.position.z<KL.z-(q.userData.m||3.2)}
 /* ---------------- jam berjalan: satu waktu dari rumah sampai kantor ---------------- */
 let jamA=0;
-function jamKini(){const L=run.L,n=run.sg.length;let s=0;for(let i=run.si;i<n;i++){const q=run.sg[i],m=q.j==='nk'?L[q.i][2]:3;s+=m*(i===run.si?1-(run.pr||0):1)}const pd=run.par-(AKT.par||0)*(1-(run.pr||0)),lb=(run.dur-pd)*.9+run.telat;jamA=Math.max(jamA,538+lb-s);return[jamA,538+lb]}
+function jamKini(){const tw=run.rs.tw,L=run.L,n=run.sg.length;let s=0;for(let i=run.si;i<n;i++){const q=run.sg[i],m=(q.j==='nk'?L[q.i][2]:3)*tw;s+=m*(i===run.si?1-(run.pr||0):1)}const pd=run.par-(AKT.par||0)*(1-(run.pr||0)),lb=(run.dur-pd)*.9+run.telat;const bs=538-(run.lo|0);jamA=Math.max(jamA,bs+lb-s);return[jamA,bs+lb]}

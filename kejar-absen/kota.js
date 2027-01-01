@@ -3,7 +3,7 @@
    tapak dan tinggi gedung, jalan, kali, taman, rel, pohon, nama. Skala 1:1, satuan setengah meter.
    Berkas kota-*.json dan peta.json turunan basis data ODbL, jadi ikut berlisensi ODbL 1.0. */
 const KT={};
-function ambilKota(k){if(KT[k])return KT[k].p;const o=KT[k]={d:null};o.p=fetch('kota-'+k+'.json').then(r=>r.ok?r.json():null).then(d=>o.d=d).catch(()=>{delete KT[k];return null});return o.p}
+function ambilKota(k){if(KT[k])return KT[k].p;const o=KT[k]={d:null};o.p=fetch('kota-'+k+'.json?v=de026087').then(r=>r.ok?r.json():null).then(d=>o.d=d).catch(()=>{delete KT[k];return null});return o.p}
 /* ---------------- jalur melengkung: koordinat main (x, z) ke dunia ---------------- */
 let JL=null,WX=0,WZ=0,WR=0;
 function jalurDari(d,g=0){const P=d.path,n=P.length/2,N_=(n-1)*4+1,X=new Float32Array(N_),Z=new Float32Array(N_),H=new Float32Array(N_),at=(i,k)=>P[cl(i,0,n-1)*2+k],cr=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t);
@@ -12,12 +12,12 @@ function jalurDari(d,g=0){const P=d.path,n=P.length/2,N_=(n-1)*4+1,X=new Float32
  return{X,Z,H,n:N_,s0:d.s0,g}}
 function W(x,z,J=JL){if(!J){WX=x;WZ=z;WR=0;return}const s=J.s0-z,q=cl(s,0,J.n-1.001),i=q|0,f=q-i,h=J.H[i]+(J.H[i+1]-J.H[i])*f,c=Math.cos(h),n=Math.sin(h),e=s-q;x+=J.g;WX=J.X[i]+(J.X[i+1]-J.X[i])*f+x*c-n*e;WZ=J.Z[i]+(J.Z[i+1]-J.Z[i])*f-x*n-c*e;WR=h}
 /* ---------------- bahan ---------------- */
-const KM={};
-const datar=(k,o,u,x={})=>KM[k]||(KM[k]=(()=>{const m=Object.assign(new THREE.MeshLambertMaterial({map:u?u():null,depthWrite:false,...x}),{urut:-60+o});if(u){/* pola besar supaya ubinnya tidak kelihatan berulang */m.onBeforeCompile=s=>{s.uniforms.tKtr=uKtr;s.fragmentShader='uniform sampler2D tKtr;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{vec3 q=texture2D(tKtr,vUv*.093).rgb,w=texture2D(tKtr,vUv*.31+.5).rgb;diffuseColor.rgb*=(.80+.40*q.r)*(.90+.20*w.r);}')};m.customProgramCacheKey=()=>'datar'}else kotorin(m,.6);return m})());
+const KM={},ASPAL={jalan:1,koridor:1,busway:1,tol:1,gang:1};
+const datar=(k,o,u,x={})=>KM[k]||(KM[k]=(()=>{const m=Object.assign(new THREE.MeshLambertMaterial({map:u?u():null,depthWrite:false,...x}),{urut:-60+o});if(u){/* pola besar supaya ubinnya tidak kelihatan berulang */m.onBeforeCompile=s=>{s.uniforms.tKtr=uKtr;s.fragmentShader='uniform sampler2D tKtr;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{vec3 q=texture2D(tKtr,vUv*.093).rgb,w=texture2D(tKtr,vUv*.31+.5).rgb;diffuseColor.rgb*=(.78+.44*q.r)*(.88+.24*w.r);}'+(k in ASPAL?ASPALK:''))};m.customProgramCacheKey=()=>'datar'+(k in ASPAL?'a':'');if(k==='koridor'||k==='jalan'||k==='busway'){hawaPanas(m);if(!HEMAT)Object.assign(m,timbul('n-aspal',.55))}}else{if(k.startsWith('kanstin')){m.defines={USE_UV:''};m.userData.ekor=KANSTIN}else if(k==='marka')m.userData.ekor=AUS;kotorin(m,.6)}if(k in BSHK)basahin(m,BSHK[k]);return m})());
 /* kaca tiap petak jendela miring sedikit, jadi pantulannya pecah-pecah seperti gedung asli */
 const fasad=i=>KM['f'+i]||(KM['f'+i]=(()=>{const F=FS[i],m=new THREE.MeshStandardMaterial({map:tg('f-'+F.n),roughnessMap:tg('f-'+F.n+'-k',{lin:1,an:4}),vertexColors:true,roughness:1,metalness:1,envMapIntensity:1});m.metalnessMap=m.roughnessMap;const pc=`vec2(${(F.n==='pita'?F.c*2:F.c).toFixed(1)},${(F.f*(i<2?2:1)).toFixed(1)})`;
- m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>','vec3 fK=texture2D(roughnessMap,vUv).rgb;diffuseColor.rgb*=mix(vec3(1.),vColor,max(fK.r,.25));').replace('#include <normal_fragment_maps>',`{vec2 c=floor(vUv*${pc});vec2 h=fract(sin(vec2(dot(c,vec2(12.9898,78.233)),dot(c,vec2(39.425,11.135))))*43758.5453)-.5;normal=normalize(normal+(viewMatrix*vec4(h.x,h.y*.7,h.x*.6,0.)).xyz*${(F.m*2).toFixed(3)}*step(.6,fK.b));}`)};m.customProgramCacheKey=()=>'fasad'+i;return m})());
-const MATAP=()=>KM.atap||(KM.atap=new THREE.MeshLambertMaterial({map:tAtap(),vertexColors:true}));
+ m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <color_fragment>','vec3 fK=texture2D(roughnessMap,vUv).rgb;diffuseColor.rgb*=mix(vec3(1.),vColor,max(fK.r,.25));').replace('#include <normal_fragment_maps>',`{vec2 c=floor(vUv*${pc});vec2 h=fract(sin(vec2(dot(c,vec2(12.9898,78.233)),dot(c,vec2(39.425,11.135))))*43758.5453)-.5;normal=normalize(normal+(viewMatrix*vec4(h.x,h.y*.7,h.x*.6,0.)).xyz*${(F.m*2).toFixed(3)}*step(.6,fK.b));}`)};m.customProgramCacheKey=()=>'fasad'+i;return lumutin(nyalain(m,pc,F.n==='ruko'||F.n==='lobi'?'.5':'.0'),F.n==='ruko'||F.n==='rumah'?1:.62,'f','(1.-.75*step(.6,fK.b))')})());
+const MATAP=()=>KM.atap||(KM.atap=new THREE.MeshLambertMaterial({map:tAtap(),vertexColors:true,color:'#b9b7b2'}));
 const awetKota=m=>Object.values(KM).includes(m);
 class Lar{constructor(){this.p=[];this.n=[];this.u=[];this.c=[]}
  v(x,y,z,a,b,c,u,v,t){this.p.push(x,y,z);this.n.push(a,b,c);this.u.push(u,v);if(t)this.c.push(t.r,t.g,t.b)}
@@ -81,20 +81,20 @@ function kotaAsli(d,o={}){
  const g=new THREE.Group,G=new Gedung,b=new Bd,cs_=1,N=d.nm,bus=d.j==='bus',PJ=[],nP=d.path.length/2;for(let i=0;i<nP;i++)PJ.push([d.path[i*2],d.path[i*2+1]]);
  const dekat=(x,z)=>{let m=1e9,k=0;for(let i=0;i<nP;i+=2){const a=PJ[i],q=(a[0]-x)**2+(a[1]-z)**2;if(q<m){m=q;k=i}}return[Math.sqrt(m),k]};
  /* tanah */
- const T0=new Lar,Tr=new Lar,Ta=new Lar,Tj=[0,1,2,3].map(()=>new Lar),Tb=new Lar,Mk=new Lar,Ku=new Lar,Pv=new Lar;
+ const T0=new Lar,Tr=new Lar,Ta=new Lar,Tj=[0,1,2,3].map(()=>new Lar),Tb=new Lar,Mk=new Lar,Ku=new Lar,Pv=new Lar,Pn=new Lar;
  for(const[x,z]of[[-1,-1],[1,1],[1,-1],[-1,-1],[-1,1],[1,1]])T0.v(x*1500,0,z*1500,0,1,0,x*1500/9,z*1500/9);
  for(const a of d.a){const P=pasangan(a,1),L=a[0]===1?Ta:a[0]===2?Pv:Tr;for(const T of THREE.ShapeUtils.triangulateShape(P.map(p=>new THREE.Vector2(...p)),[])){const[u,v,w]=T.map(i=>P[i]),s=(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);for(const p of s>0?[u,w,v]:[u,v,w])L.v(p[0],0,p[1],0,1,0,p[0]/7,p[1]/7)}}
  for(const w of d.w){const P=pasangan(w,1),h=w[0]/20;pita(Ta,P,-h,h);pita(Ku,P,-h-1.2,-h);pita(Ku,P,h,h+1.2)}
  const atas=[],LY=6.2;
  for(const r of d.r){const P=pasangan(r,4),c=r[0],w=r[1]/20;if(P.length<2)continue;if(r[2]>0){atas.push([c,w,r[2],P]);continue}
-  if(c<=2){pita(Pv,P,-w-3.2,w+3.2,0,4);pita(Ku,P,-w-.35,w+.35);pita(Tj[c?1:0],P,-w,w,0,8);
+  if(c<=2){pita(Pv,P,-w-3.2,w+3.2,0,4);pita(Ku,P,-w-.35,w+.35);for(const e of[-1,1])pita(Pn,P,e*(w+1.9)-.17,e*(w+1.9)+.17);pita(Tj[c?1:0],P,-w,w,0,8);
    if(c<2){const n=Math.max(1,Math.round(w*2/3.4)),lw=w*2/n;for(const s of [-1,1])pita(Mk,P,s*(w-.3)-.07,s*(w-.3)+.07);const S=potongP(P,3.6);for(let i=1;i<n;i++)for(let q=0;q<S.length-1;q+=3)pita(Mk,[S[q],S[q+1]],-w+i*lw-.08,-w+i*lw+.08)}}
   else if(c===4){pita(Ku,P,-w-.3,w+.3);pita(Tb,P,-w,w,0,8);for(const s of [-1,1])pita(Mk,P,s*(w-.2)-.07,s*(w-.2)+.07)}
   else if(c===3){pita(Ku,P,-w-.7,w+.7);pita(Tj[2],P,-w,w,0,8)}else pita(Pv,P,-1.4,1.4,0,4)}
  if(bus){const S=PJ;pita(Tj[3],S,-8.7,2.1,0,8);pita(Tb,S,-1.75,1.75,0,8)}
  const add=(L,m)=>{const q=L.mesh(m);if(q)g.add(q)};
- add(T0,datar('tanah',0,tTanah));add(Tr,datar('rumput',2,tRumput));add(Ku,datar('kanstin',3,null,{color:col('#b9b5aa')}));add(Pv,datar('trotoar',4,tPaving));add(Ta,datar('air',5,()=>tg('t-air'),{envMap:cube(),combine:THREE.MixOperation,reflectivity:.42}));
- add(Tj[2],datar('gang',6,tAspal,{color:col('#d6d6d4')}));add(Tj[1],datar('jalan',7,tAspal));add(Tj[0],datar('tol',7.5,tAspal));add(Tj[3],datar('koridor',9,tAspal));add(Tb,datar('busway',10,tBusway));add(Mk,datar('marka',11,null,{color:col('#eceae2')}));
+ add(T0,datar('tanah',0,tTanah));add(Tr,datar('rumput',2,tRumput));add(Ku,datar('kanstin',3,null,{color:col('#b9b5aa')}));add(Pv,datar('trotoar',4,tPaving,timbul('n-paving',.8)));add(Pn,datar('pemandu',4.2,null,{color:col('#a8893c')}));add(Ta,datar('air',5,()=>tg('t-air'),{envMap:cube(),combine:THREE.MixOperation,reflectivity:.42}));
+ add(Tj[2],datar('gang',6,tAspal));add(Tj[1],datar('jalan',7,tAspal));add(Tj[0],datar('tol',7.5,tAspal));add(Tj[3],datar('koridor',9,tAspal));add(Tb,datar('busway',10,tBusway));add(Mk,datar('marka',11,null,{color:col('#c9c7be')}));
  /* gedung dan nama */
  const nama=[];
  for(const q of d.b){const h=q[0]/10,mh=q[1]/10,P=pasangan(q,4),nm=q[3]>=0?N[q[3]]:'';if(o.sepi&&P.some(p=>o.sepi(p[0],p[1])))continue;G.tambah(P,h,mh,q[2],nm);
@@ -104,7 +104,7 @@ function kotaAsli(d,o={}){
  G.pasang(g,cs_);
  /* jalan layang dan JPO */
  const uj=atas.flatMap(a=>[a[3][0],a[3][a[3].length-1]]),sam=p=>uj.filter(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1).length>1;
- for(const[c,w,ly,P]of atas){const S=potongP(P,8);let l=0;const D=[0];for(let i=1;i<S.length;i++)D.push(l+=Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));const tp=Math.min(48,l*.36),y=c===5?5.4:LY*ly,a0=c<5&&!sam(P[0]),a1=c<5&&!sam(P[P.length-1]),hs=D.map(q=>y*Math.min(1,a0?q/tp:1,a1?(l-q)/tp:1));
+ for(const[c,w,ly,P]of atas){const S=potongP(P,8);let l=0;const D=[0];for(let i=1;i<S.length;i++)D.push(l+=Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1]));const tp=Math.min(48,l*.36),/* yang melintang di atas jalur bus dinaikkan, supaya kamera tidak menembusnya */sl=bus&&S.some(p=>dekat(...p)[0]<9),y=c===5?sl?7.7:5.4:sl?Math.max(8.9,LY*ly):LY*ly,a0=c<5&&!sam(P[0]),a1=c<5&&!sam(P[P.length-1]),hs=D.map(q=>y*Math.min(1,a0?q/tp:1,a1?(l-q)/tp:1));
   if(c===5){const W2=1.5;tarik(b,S,kp(-W2,W2,-.35,0),y,'#a9aeb0');for(const s of [-1,1]){tarik(b,S,kp(s*W2-.05,s*W2+.05,0,1.05),y,'#c8d2d6');tarik(b,S,kp(s*W2-.06,s*W2+.06,2.3,2.5),y,'#c94b2c')}tarik(b,S,kp(-W2-.35,W2+.35,2.5,2.62),y,'#e3e6e4');for(let i=0;i<S.length;i++){const[dd]=dekat(...S[i]);if((i===0||i===S.length-1||i%3===0)&&dd>(bus?9.6:4.5))b.cyl(S[i][0],0,S[i][1],.32,.32,y-.3,'#b8bbb9',8)}}
   else{tarik(b,S,kp(-w-.4,w+.4,-1.3,0),0,'#b6b3aa',hs);tarik(b,S,kp(-w,w,-.02,.03),0,'#5c5f62',hs);for(const s of [-1,1])tarik(b,S,kp(s*(w+.2)-.16,s*(w+.2)+.16,0,.95),0,'#c9c6bc',hs);for(let i=2;i<S.length-1;i+=4){const[dd]=dekat(...S[i]);if(hs[i]>3.4&&dd>(bus?10.5:5.5))b.box(S[i][0],0,S[i][1],Math.min(3,w*.7),hs[i]-1.2,1.7,'#b3b0a6',.12)}}}
  /* rel */

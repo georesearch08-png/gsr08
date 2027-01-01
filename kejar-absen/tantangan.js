@@ -2,10 +2,11 @@
 /* Suara orang: satu berkas mp3 berisi semua ucapan, dipotong menurut suara.json
    [mulai, lama, teks, logat b/j, kelamin L/P]. */
 let UC={},SA=null,SB=null,SBp=0,SV=null,omAkhir=0;const KAT={};
-async function muatSuara(){try{const[j,a]=await Promise.all([fetch('suara.json').then(r=>r.json()),fetch('suara.mp3').then(r=>r.arrayBuffer())]);SA=a;UC=j;for(const k in UC){const c=k.split('_')[1].replace(/\d+$/,'');(KAT[c]=KAT[c]||[]).push(k)}KAT.sopir=['b_marah1','j_sopir'].filter(k=>UC[k])}catch{}}
+async function muatSuara(){try{const[j,a]=await Promise.all([fetch('suara.json?v=de026087').then(r=>r.json()),fetch('suara.mp3?v=de026087').then(r=>r.arrayBuffer())]);SA=a;UC=j;for(const k in UC){const c=k.split('_')[1].replace(/\d+$/,'');(KAT[c]=KAT[c]||[]).push(k)}KAT.sopir=['b_marah1','j_sopir'].filter(k=>UC[k])}catch{}}
 function siapSuara(){if(SA&&AC&&!SB&&!SBp){SBp=1;try{AC.decodeAudioData(SA.slice(0)).then(b=>{SB=b;SV=AC.createGain();SV.gain.value=1.9;SV.connect(FG)}).catch(()=>{})}catch{}}}
 /* ucapkan satu kalimat; musik mengecil sebentar */
-function ngomong(id,paksa){const u=UC[id];siapSuara();if(!u||!AC||!S.snd||!SB||AC.state!=='running')return false;const t=AC.currentTime;if(t<omAkhir&&!paksa)return false;try{const s=AC.createBufferSource(),q=AC.createGain();s.buffer=SB;s.playbackRate.value=.98+R()*.05;q.gain.value=1;s.connect(q);q.connect(SV);s.start(t,u[0],u[1]+.05);omAkhir=t+u[1]+.12;MG.gain.setTargetAtTime(.2,t,.03);MG.gain.setTargetAtTime(.62,omAkhir,.18);return true}catch{return false}}
+let omX=0;/* letak yang bicara, -1 kiri sampai 1 kanan */
+function ngomong(id,paksa){const ox=omX;omX=0;const u=UC[id];siapSuara();if(!u||!AC||!S.snd||!SB||AC.state!=='running')return false;const t=AC.currentTime;if(t<omAkhir&&!paksa)return false;try{const s=AC.createBufferSource(),q=AC.createGain();s.buffer=SB;s.playbackRate.value=.98+R()*.05;q.gain.value=1;s.connect(q);if(Math.abs(ox)>.08&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=cl(ox,-.85,.85);q.connect(p);p.connect(SV)}else q.connect(SV);s.start(t,u[0],u[1]+.05);omAkhir=t+u[1]+.12;MG.gain.setTargetAtTime(.2,t,.03);MG.gain.setTargetAtTime(.62,omAkhir,.18);return true}catch{return false}}
 /* pilih acak dari satu jenis ucapan, menurut kelamin yang bicara, jeda minimal cd detik */
 const omT={};
 function omong(kat,jk,cd=1.2){const a=(KAT[kat]||[]).filter(k=>!jk||UC[k][4]===(jk==='m'?'L':'P'));if(!a.length)return null;if(T-(omT[kat]??-99)<cd)return null;let id=pick(a);if(a.length>1&&id===omT.akhir)id=a[(a.indexOf(id)+1)%a.length];if(!ngomong(id)&&S.snd&&SB)return null;omT[kat]=T;omT.akhir=id;return id}
@@ -38,9 +39,6 @@ const TG={
  ayam:{c:'van',n:'Ayam nyebrang!',len:52,s:'ayam',susun(t,tr){t.s=R()<.5?-1:1;for(let i=0;i<6;i++)tr('ayam',t.s*(2.9+rnd(0,.5)),t.z-34-rnd(-3,3)-(i>3?7:0),{x2:{ev:t,i,rot:t.s*Math.PI/2}})},up(t){for(const e of E)if(e.ev===t&&!e.minggir)e.lat=t.t>.25+e.i*.12&&e.x0*t.s>-3.1?-t.s*(2.1+e.i*.16):0;return lewat_(t,48)}},
  jemput:{c:'van',n:'Ada penumpang! Merapat ke kiri',len:54,s:'kiri',hijau:1,susun(t,tr){tr('orang',-3.25,t.z-40,{kl:'dadah',rot:Math.PI,x2:{ev:t,naik:1}})},mulai(t){run.pn.push({x:-2.25,z:t.z-10,n:8,d:4.4,t:T,l:3.2,s:1.2,h:1})},up(t){const e=E.find(e=>e.ev===t);if(e&&!t.dpt&&Math.abs(P.z-e.z)<2.4&&P.x<-1.35){t.dpt=1;lepasin(e);E.splice(E.indexOf(e),1);run.skor+=300;fx.good();P.v*=.6;pop('Naik satu! +300','#8ff0b4',2,26)}if(P.z<t.z-43){t.gagal=!t.dpt;return 1}return 0}}
 };
-const PIL={kaki:['motor','panas','rombong'],kabin:['rem','mati','arus'],bus:['galian','nyelonong','banjir'],van:['ayam','lawan','jemput','galian']};
-/* rencana satu babak: jenisnya digilir supaya tidak berulang dalam satu perjalanan */
-function rencana(){const c=run.c,L=run.Lz,sl=run.pil?[-18]:c==='kaki'?(run.lv<.25?[-24]:[-19,-52]):c==='kabin'?[-19,-54]:c==='bus'?[-.15*L,-.42*L,-.69*L]:[-.13*L,-.4*L,-.67*L],o=[];for(const z of sl){const kd_=c==='bus'||c==='van',n_=o.length;if(kd_&&(n_===0||n_===2&&R()<.5)){/* tiap naik bus atau angkot pasti ada yang minta jalan */if(!run.tas.drt?.length)run.tas.drt=DRR.slice().sort(()=>R()-.5);o.push({k:run.tas.drt.shift(),z,on:0,t:0});continue}let b=run.tas[c];if(!b?.length)b=run.tas[c]=PIL[c].slice().sort(()=>R()-.5);let k=b.shift();if(o.length&&o[o.length-1].k===k&&b.length){b.push(k);k=b.shift()}if((k==='panas')&&['krl','mrt','lrt'].includes(run.k)&&b.length&&R()<.5){b.push(k);k=b.shift()}o.push({k,z,on:0,t:0})}if(run.pil)o.push({k:'jalur',z:run.pil.z0+22,on:0,t:0});return o}
 function awas(s,hijau){const e=$('#awas');e.lastChild.textContent=s;e.className=hijau?'hj':'';void e.offsetWidth;e.classList.add('on');awT=2}let awT=0;
 function tantang(dt){
  siapSuara();if(awT>0&&(awT-=dt)<=0)$('#awas').classList.remove('on');
@@ -56,7 +54,7 @@ function tantang(dt){
 }
 let gwT=0;
 function nilaiT(t){t.on=2;if(run.ev===t)run.ev=null;const ok=!t.gagal&&run.nabrak===t.h0;if(!ok)return;run.lolos++;run.skor+=400;pop('Lolos! +400','#8ff0b4',2.2,29);fx.ok();if(R()<.55)setTimeout(()=>omong('lolos',null,5),200)}
-function tutupT(){for(const t of run.tg)if(t.on===1)nilaiT(t);run.cin=null;run.glt=0;run.basah=0;run.pn=[];$('#awas').classList.remove('on')}
+function tutupT(){for(const t of run.tg)if(t.on===1)nilaiT(t);run.cin=null;run.glt=0;run.basah=0;run.plt=null;run.nd=run.aq=run.tny=run.airY=run.kbt=run.drn=agT=CPL.length=0;run.spt=0;run.gtg=null;run.ol=0;if(hintU)hintAtas(0);run.pn=[];$('#awas').classList.remove('on')}
 /* ================= gambar: panah jalur, lingkaran pegangan, hujan, cipratan ================= */
 let PN=null,CN=null,HJ_=null,CI=null;const CP=[...Array(48)].map(()=>({t:1}));
 function siapT(){if(PN)return;
@@ -66,10 +64,10 @@ function siapT(){if(PN)return;
  CI=new THREE.InstancedMesh(new THREE.SphereGeometry(.09,5,4),new THREE.MeshLambertMaterial({color:'#cfd3c6',transparent:true,opacity:.8}),CP.length);CI.frustumCulled=false;CI.count=0;milik.push(CI);ikut()}
 function cipratan(n){let i=0;for(const c of CP)if(c.t>=1&&i<n){i++;const s=pick([-1,1]);W(P.x+s*1.35,P.z+rnd(-4,4));Object.assign(c,{t:0,x:WX,z:WZ,vx:Math.cos(WR)*s*rnd(2,5),vz:-Math.sin(WR)*s*rnd(2,5),vy:rnd(3,5.5),s:rnd(.7,1.9)})}}
 function gambarT(){if(!PN)siapT();let n=0;run.pn=run.pn.filter(p=>T-p.t<p.l);
- for(const p of run.pn){const u=T-p.t;for(let i=0;i<p.n&&n<60;i++){const z=p.z-i*p.d;if(z>P.z+2)continue;const a=.55+.45*Math.sin(u*13+(p.h?-1:1)*i*.9);W(p.x,z);_m.compose(_p.set(WX,.035,WZ),_q.setFromEuler(_e.set(0,WR+(p.h?0:Math.PI),0)),_s.setScalar(p.s*(.8+.25*a)*Math.min(1,u*8)));PN.setMatrixAt(n,_m);PN.setColorAt(n,_k.copy(col(p.b?(Math.floor(u*7)+i)%2?'#ff2a1c':'#2a62ff':p.h?'#18d468':'#ff2a1c')).multiplyScalar(.6+.4*a));n++}}
+ for(const p of run.pn){const u=T-p.t;for(let i=0;i<p.n&&n<60;i++){const z=p.z-i*p.d;if(z>P.z+2)continue;const a=.55+.45*Math.sin(u*13+(p.h?-1:1)*i*.9);W(p.x,z);_m.compose(_p.set(WX,.035+(p.y||0),WZ),_q.setFromEuler(_e.set(0,WR+(p.h?0:Math.PI),0)),_s.setScalar(p.s*(.8+.25*a)*Math.min(1,u*8)));PN.setMatrixAt(n,_m);PN.setColorAt(n,_k.copy(col(p.b?(Math.floor(u*7)+i)%2?'#ff2a1c':'#2a62ff':p.h?'#18d468':'#ff2a1c')).multiplyScalar(.6+.4*a));n++}}
  PN.count=n;if(n){PN.instanceMatrix.needsUpdate=true;PN.instanceColor.needsUpdate=true}
  const c=run.cin;CN.visible=!!c&&st==='lari';if(CN.visible){W(c.x,P.z-.35);CN.position.set(WX,.03,WZ);const q=1+.18*Math.sin(T*14);CN.children[0].scale.set(q,1,q);const ok=Math.abs(P.x-c.x)<.46;for(const m of CN.children)m.material.color.copy(col(ok?'#1fd66b':'#ffb400'));CN.children[1].scale.setScalar(.2+.8*(c.p||0))}
- HJ_.visible=!!run.hujan&&!['home','selesai','hasil'].includes(st);if(HJ_.visible){HJ_.position.set(cam.position.x,-((T*15)%11),cam.position.z);HJ_.rotation.y=YAW(AKT)+(run.M.kend?WR:0)}
+ HJ_.visible=!!run.hujan&&!diHujan()&&!['home','selesai','hasil'].includes(st);if(HJ_.visible){HJ_.position.set(cam.position.x,-((T*15)%11),cam.position.z);HJ_.rotation.y=YAW(AKT)+(run.M.kend?WR:0)}
  let k=0;for(const c of CP)if(c.t<1){const u=c.t/1.5;_m.makeScale(c.s,c.s,c.s);_m.setPosition(c.x+c.vx*u,.1+c.vy*u-9*u*u,c.z+c.vz*u);CI.setMatrixAt(k++,_m)}CI.count=k;if(k)CI.instanceMatrix.needsUpdate=true}
 const _k=new THREE.Color;
 /* suasana hujan: langit kelabu, tanah lebih gelap */

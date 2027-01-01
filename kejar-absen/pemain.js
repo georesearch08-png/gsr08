@@ -72,7 +72,7 @@ function suaraPembuka(){const m=$('#bv').muted;$('#bs').innerHTML='<svg viewBox=
 function tutupPembuka(){const b=$('#buka'),v=$('#bv');if(!tirai)return;const vid=v.getAttribute('src');tirai=0;loncat=2;if(vid)S.buka=VB;save();b.classList.add('pergi');v.pause();if(S.snd)au();setTimeout(()=>{b.classList.remove('on','pergi','ulang','gb');if(vid){v.removeAttribute('src');v.load()}},260);lukisHome();tanyaLagi()}
 function gameSiap(){siapMain=1;labelPembuka();const v=$('#bv');if(tirai===3||tirai===2&&(v.ended||v.error))tutupPembuka();chipPemain()}
 /* ---------------- pasang tombol ---------------- */
-function pasangPemain(){bacaTantangan();
+function pasangPemain(){bacaTantangan();rapiRute();
  $('#pmn').onclick=()=>{au();fx.tap();bukaPemain()};$('#bpp').onclick=()=>{au();fx.tap();bukaPapan()};$('#ptp').onclick=()=>{fx.tap();tutupPapan()};
  for(const p in PPN){const b=el('button','',PPN[p]);b.dataset.p=p;b.onclick=()=>{fx.tap();pilihPapan(p)};$('#ptab').append(b)}
  $('#fpm').onsubmit=e=>{e.preventDefault();$('#pnama').blur();simpanPemain()};$('#pbt').onclick=()=>{fx.tap();$('#pemain').classList.remove('on')};
