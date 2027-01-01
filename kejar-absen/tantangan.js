@@ -2,7 +2,7 @@
 /* Suara orang: satu berkas mp3 berisi semua ucapan, dipotong menurut suara.json
    [mulai, lama, teks, logat b/j, kelamin L/P]. */
 let UC={},SA=null,SB=null,SBp=0,SV=null,omAkhir=0;const KAT={};
-async function muatSuara(){try{const[j,a]=await Promise.all([fetch('suara.json?v=64b82485').then(r=>r.json()),fetch('suara.mp3?v=64b82485').then(r=>r.arrayBuffer())]);SA=a;UC=j;for(const k in UC){const c=k.split('_')[1].replace(/\d+$/,'');(KAT[c]=KAT[c]||[]).push(k)}KAT.sopir=['b_marah1','j_sopir'].filter(k=>UC[k])}catch{}}
+async function muatSuara(){try{const[j,a]=await Promise.all([fetch('suara.json?v=b040ce45').then(r=>r.json()),fetch('suara.mp3?v=b040ce45').then(r=>r.arrayBuffer())]);SA=a;UC=j;for(const k in UC){const c=k.split('_')[1].replace(/\d+$/,'');(KAT[c]=KAT[c]||[]).push(k)}KAT.sopir=['b_marah1','j_sopir'].filter(k=>UC[k])}catch{}}
 function siapSuara(){if(SA&&AC&&!SB&&!SBp){SBp=1;try{AC.decodeAudioData(SA.slice(0)).then(b=>{SB=b;SV=AC.createGain();SV.gain.value=1.9;SV.connect(FG)}).catch(()=>{})}catch{}}}
 /* ucapkan satu kalimat; musik mengecil sebentar */
 let omX=0;/* letak yang bicara, -1 kiri sampai 1 kanan */

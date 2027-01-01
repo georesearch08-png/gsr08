@@ -58,14 +58,14 @@ async function simpanPemain(){const n=rapiNama($('#pnama').value),k=$('#pket'),s
 let tirai=0,siapMain=0,namaTolak='';
 const VB=3;
 function gerbang(){const b=$('#buka'),v=$('#bv');tirai=1;b.classList.add('on','gb');if(S.buka!==VB)S.snd=1;$('#gnm').hidden=!!S.nama;const t=TNT?TNT.n+' nantangin lo! '+angka(TNT.s)+' poin, '+HOME[TNT.o]+' ke '+OFFICE[TNT.d]:S.nama?'Halo lagi, '+S.nama+'!':'';$('#gt').textContent=t;$('#gt').hidden=!t;
- if(S.buka!==VB&&!RM&&!navigator.connection?.saveData&&!TNT){v.preload='auto';v.src='pembuka.mp4?v=64b82485';v.load()}}
+ if(S.buka!==VB&&!RM&&!navigator.connection?.saveData&&!TNT){v.preload='auto';v.src='pembuka.mp4?v=b040ce45';v.load()}}
 function masuk(){if(tirai!==1)return;const n=rapiNama($('#gn').value);if(!S.nama&&n){if([...n].length<2){$('#gk').textContent='Isi minimal dua huruf, atau kosongin aja.';$('#gk').classList.add('sl');return}S.nama=n;save();cekNama(n)}
  $('#gn').blur();if(S.snd)au(1);$('#buka').classList.remove('gb');if($('#bv').getAttribute('src'))putar();else{tirai=3;$('#bs').hidden=true;labelPembuka(muatP);if(siapMain)tutupPembuka()}}
 /* nama diperiksa server sambil video jalan; kalau ditolak, ditanya lagi di beranda */
 function cekNama(n){if(!UMUM)return;api('nama',{p:kodeHp(),n,w:S.who}).then(x=>{if(x.e==='nama'){if(S.nama===n){S.nama='';save()}namaTolak=n;if(!tirai)tanyaLagi()}else if(x.ok&&S.nama===n){S.sid=x.i;S.nama=x.n||n;save();chipPemain()}}).catch(()=>{})}
 function tanyaLagi(){if(!namaTolak)return;const s=namaTolak;namaTolak='';chipPemain();bukaPemain();$('#pket').textContent='"'+s+'" nggak bisa dipakai. Coba nama lain.';$('#pket').classList.add('sl')}
 function putar(){const v=$('#bv');tirai=2;$('#bs').hidden=false;v.muted=!S.snd;v.onended=()=>{if(siapMain)tutupPembuka()};v.onerror=()=>{if(tirai===2){tirai=3;$('#bs').hidden=true;if(siapMain)tutupPembuka()}};suaraPembuka();labelPembuka(muatP);const p=v.play();p?.catch?.(e=>{if(tirai!==2||e?.name==='AbortError')return;v.muted=true;suaraPembuka();v.play().catch(()=>{tirai=3;if(siapMain)tutupPembuka()})})}
-function pembuka(){const b=$('#buka'),v=$('#bv');b.classList.add('on','ulang');v.src='pembuka.mp4?v=64b82485';putar()}
+function pembuka(){const b=$('#buka'),v=$('#bv');b.classList.add('on','ulang');v.src='pembuka.mp4?v=b040ce45';putar()}
 let muatP=0;
 function labelPembuka(p){if(p!=null)muatP=p|0;const b=$('#bl');if(siapMain){b.disabled=false;b.textContent=$('#buka').classList.contains('ulang')?'Tutup':'Main'}else{b.disabled=true;b.textContent='Memuat '+muatP+'%'}$('#bm i').style.width=(siapMain?100:muatP)+'%'}
 function suaraPembuka(){const m=$('#bv').muted;$('#bs').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path d="'+(m?'M17 9.500l4 5M21 9.500l-4 5':'M17 9a4.500 4.500 0 010 6')+'"/></svg>'+(m?'Suara':'');$('#bs').setAttribute('aria-label',m?'Nyalakan suara':'Matikan suara')}
