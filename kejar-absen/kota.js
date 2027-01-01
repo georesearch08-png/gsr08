@@ -3,7 +3,7 @@
    tapak dan tinggi gedung, jalan, kali, taman, rel, pohon, nama. Skala 1:1, satuan setengah meter.
    Berkas kota-*.json dan peta.json turunan basis data ODbL, jadi ikut berlisensi ODbL 1.0. */
 const KT={};
-function ambilKota(k){if(KT[k])return KT[k].p;const o=KT[k]={d:null};o.p=fetch('kota-'+k+'.json?v=de026087').then(r=>r.ok?r.json():null).then(d=>o.d=d).catch(()=>{delete KT[k];return null});return o.p}
+function ambilKota(k){if(KT[k])return KT[k].p;const o=KT[k]={d:null};o.p=fetch('kota-'+k+'.json?v=64b82485').then(r=>r.ok?r.json():null).then(d=>o.d=d).catch(()=>{delete KT[k];return null});return o.p}
 /* ---------------- jalur melengkung: koordinat main (x, z) ke dunia ---------------- */
 let JL=null,WX=0,WZ=0,WR=0;
 function jalurDari(d,g=0){const P=d.path,n=P.length/2,N_=(n-1)*4+1,X=new Float32Array(N_),Z=new Float32Array(N_),H=new Float32Array(N_),at=(i,k)=>P[cl(i,0,n-1)*2+k],cr=(a,b,c,e,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-e)*t*t+(3*b-a-3*c+e)*t*t*t);
